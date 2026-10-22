@@ -18,9 +18,9 @@ start
 
 if (Are credentials valid?) then (no)
   if (Is account locked?) then (yes)
-    :Display "Account Locked"\nerror;
+    :Display ("Account Locked");
   else (no)
-    :Display "Invalid Credentials"\nerror;
+    :Display ("Invalid Credentials");
   endif
   stop
 else (yes)
@@ -33,7 +33,7 @@ else (yes)
     :System checks OTP\nagainst Redis;
     
     if (Is OTP valid and not expired?) then (no)
-      :Display "Invalid/Expired OTP"\nerror;
+      :Display ("Invalid/Expired OTP");
     else (yes)
       :Create Login Success\nentry in AuditLog;
       

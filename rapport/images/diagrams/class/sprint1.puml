@@ -12,7 +12,7 @@ skinparam class {
 package "Sprint 1 Core Domain" {
 
     class User {
-        - id : Integer
+        - id_User : Integer
         - email : String
         - role : UserRole
         - status : UserStatus
@@ -24,13 +24,13 @@ package "Sprint 1 Core Domain" {
     }
 
     class Contact {
-        - id : Integer
+        - id_Contact : Integer
         - first_name : String
         - last_name : String
     }
 
     class Submission {
-        - id : Integer
+        - id_Submission : Integer
         - submitted_by : Integer
         - submitted_at : DateTime
         - file_path : String
@@ -40,14 +40,14 @@ package "Sprint 1 Core Domain" {
     }
 
     class QuestionnaireToken {
-        - id : Integer
+        - id_Quest : Integer
         - token : String
         - created_at : DateTime
         + is_valid() : Boolean
     }
 
     class SystemSettings {
-        - id : Integer
+        - id_Setting : Integer
         - parameter_key : String
         - parameter_value : String
         - description : Text

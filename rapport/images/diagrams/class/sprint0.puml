@@ -12,16 +12,12 @@ skinparam class {
 package "Sprint 0 Core Domain" {
 
     class User {
-        - id : Integer
-        - email : String
-        - password_hash : String
+        - id_User : Integer
         - role : UserRole
         - is_first_login : Boolean
         - is_locked : Boolean
         - is_archived : Boolean
         - created_at : DateTime
-        + verify_password(password) : Boolean
-        + generate_otp() : String
         + lock_account() : Void
         + unlock_account() : Void
     }
@@ -34,8 +30,7 @@ package "Sprint 0 Core Domain" {
     }
 
     class Company {
-        - id : Integer
-        - tax_id : String
+        - id_Company : Integer
         - legal_name : String
         - sector : String
         - address : String
@@ -45,7 +40,7 @@ package "Sprint 0 Core Domain" {
     }
 
     class Contact {
-        - id : Integer
+        - id_Contact : Integer
         - first_name : String
         - last_name : String
         - phone : String
@@ -53,7 +48,7 @@ package "Sprint 0 Core Domain" {
     }
 
     class Survey {
-        - id : Integer
+        - id_Survey : Integer
         - title : String
         - domain : String
         - description : Text
@@ -63,7 +58,7 @@ package "Sprint 0 Core Domain" {
     }
 
     class Passage {
-        - id : Integer
+        - id_Passage : Integer
         - title : String
         - start_date : Date
         - end_date : Date
@@ -78,13 +73,20 @@ package "Sprint 0 Core Domain" {
     }
 
     class PassageSample {
-        - id : Integer
+        - id_Pass_Sample : Integer
         - assigned_at : DateTime
+    }
+
+    class Profile {
+        - id_Profile : Integer
+        - email : String
+        - password_hash : String
+        + verify_password(password) : Boolean
+        + generate_otp() : String
     }
 
     class AuditLog {
         - id : Integer
-        - user_id : Integer
         - action : String
         - ip_address : String
         - timestamp : DateTime
@@ -94,11 +96,12 @@ package "Sprint 0 Core Domain" {
 }
 
 ' Plain Simple Lines (Matching Course Slides 9 & 16)
+Profile "1" -up- "1" User : has
 User "1" -- "0..1" Contact : is
 Company "1" -- "*" Contact : has
 Survey "1" -- "*" Passage : contains
 Passage "1" -- "*" PassageSample : includes
 Company "1" -- "*" PassageSample : participates in
-User "1" -- "*" AuditLog : performs
+User "1" -up- "*" AuditLog : performs
 
 @enduml

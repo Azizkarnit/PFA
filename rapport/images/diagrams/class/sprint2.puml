@@ -12,14 +12,14 @@ skinparam class {
 package "Sprint 2 Core Domain" {
 
     class User {
-        - id : Integer
+        - id_User : Integer
         - email : String
         - role : UserRole
         - status : UserStatus
     }
 
     class Notification {
-        - id : Integer
+        - id_Notif : Integer
         - title : String
         - message : Text
         - type : NotificationType
@@ -30,7 +30,7 @@ package "Sprint 2 Core Domain" {
     }
 
     class AuditLog {
-        - id : Integer
+        - id_Audit : Integer
         - action : String
         - entity_type : String
         - entity_id : Integer
