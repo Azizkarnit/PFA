@@ -1,0 +1,72 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Actors}}{11}{figure.33}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Global Use Case Diagram}}{12}{figure.38}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Refinement of the use case ``Login''}}{21}{figure.73}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Refinement of the use case ``Manage admins''}}{23}{figure.78}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Refinement of the use case ``Manage contacts''}}{25}{figure.83}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Refinement of the use case ``Manage companies''}}{27}{figure.88}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Refinement of the use case ``Manage surveys''}}{29}{figure.93}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Sprint 0 Class Diagram}}{31}{figure.99}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Activity Diagram -- Login}}{32}{figure.102}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Sequence Diagram -- Manage admins}}{33}{figure.105}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Sequence Diagram -- Manage contacts}}{34}{figure.108}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Sequence Diagram -- Manage companies}}{35}{figure.111}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Activity Diagram -- Manage surveys}}{37}{figure.114}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces State Diagram -- Manage surveys}}{38}{figure.117}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Login Interface}}{39}{figure.121}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces OTP Verification Interface}}{40}{figure.123}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Reset Password Interface}}{40}{figure.125}%
+\contentsline {figure}{\numberline {3.16}{\ignorespaces Admin Directory Interface}}{41}{figure.128}%
+\contentsline {figure}{\numberline {3.17}{\ignorespaces Add Admin Form}}{42}{figure.130}%
+\contentsline {figure}{\numberline {3.18}{\ignorespaces Edit and Disable Admin Actions}}{42}{figure.132}%
+\contentsline {figure}{\numberline {3.19}{\ignorespaces Contact Directory Interface}}{43}{figure.135}%
+\contentsline {figure}{\numberline {3.20}{\ignorespaces Add Contact Form}}{44}{figure.137}%
+\contentsline {figure}{\numberline {3.21}{\ignorespaces Company Directory Interface}}{45}{figure.140}%
+\contentsline {figure}{\numberline {3.22}{\ignorespaces Add Company Form}}{45}{figure.142}%
+\contentsline {figure}{\numberline {3.23}{\ignorespaces Batch Import - Upload File}}{46}{figure.144}%
+\contentsline {figure}{\numberline {3.24}{\ignorespaces Batch Import – Data Validation, showing results of a controlled synthetic stress test with a deliberately injected majority of error rows to validate the pipeline's per-row error reporting under adversarial conditions.}}{46}{figure.146}%
+\contentsline {figure}{\numberline {3.25}{\ignorespaces Batch Import - Processing}}{47}{figure.148}%
+\contentsline {figure}{\numberline {3.26}{\ignorespaces Survey Directory Interface}}{48}{figure.151}%
+\contentsline {figure}{\numberline {3.27}{\ignorespaces Survey Overview Dashboard}}{49}{figure.153}%
+\contentsline {figure}{\numberline {3.28}{\ignorespaces Edit Survey Configuration}}{49}{figure.155}%
+\contentsline {figure}{\numberline {3.29}{\ignorespaces Add Survey Passage Form}}{50}{figure.157}%
+\contentsline {figure}{\numberline {3.30}{\ignorespaces Survey Passage Details}}{50}{figure.159}%
+\contentsline {figure}{\numberline {3.31}{\ignorespaces Company Sample Assignment Interface}}{51}{figure.161}%
+\contentsline {figure}{\numberline {3.32}{\ignorespaces Questionnaire Template Management}}{51}{figure.163}%
+\contentsline {figure}{\numberline {3.33}{\ignorespaces Survey Passage Monitoring Dashboard}}{52}{figure.165}%
+\contentsline {figure}{\numberline {3.34}{\ignorespaces Survey Results Interface}}{52}{figure.167}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Use Case Diagram -- Consult assigned surveys}}{55}{figure.177}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Use Case Diagram -- Consult assigned results}}{57}{figure.182}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Use Case Diagram -- Manage system settings}}{58}{figure.187}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Use Case Diagram -- Manage locked accounts}}{59}{figure.192}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Use Case Diagram -- Manage profile}}{60}{figure.197}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Sprint 1 Class Diagram}}{61}{figure.203}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Sequence Diagram -- Consult assigned surveys}}{62}{figure.206}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Sequence Diagram -- Consult assigned results}}{63}{figure.209}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Sequence Diagram -- Manage system settings}}{64}{figure.212}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Sequence Diagram -- Manage locked accounts}}{65}{figure.215}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces State Diagram -- Manage locked accounts}}{66}{figure.218}%
+\contentsline {figure}{\numberline {4.12}{\ignorespaces Sequence Diagram -- Manage profile}}{67}{figure.221}%
+\contentsline {figure}{\numberline {4.13}{\ignorespaces My Surveys Interface}}{68}{figure.225}%
+\contentsline {figure}{\numberline {4.14}{\ignorespaces Company Contact Overview Dashboard}}{69}{figure.227}%
+\contentsline {figure}{\numberline {4.15}{\ignorespaces Survey Assignment Email Notification}}{69}{figure.229}%
+\contentsline {figure}{\numberline {4.16}{\ignorespaces Consult Assigned Results \& Reports Interface}}{70}{figure.232}%
+\contentsline {figure}{\numberline {4.17}{\ignorespaces System Settings Configuration Interface}}{71}{figure.235}%
+\contentsline {figure}{\numberline {4.18}{\ignorespaces Locked Accounts Management Interface}}{72}{figure.238}%
+\contentsline {figure}{\numberline {4.19}{\ignorespaces Incorrect OTP Validation Error}}{73}{figure.240}%
+\contentsline {figure}{\numberline {4.20}{\ignorespaces Account Lockout Security Warning}}{73}{figure.242}%
+\contentsline {figure}{\numberline {4.21}{\ignorespaces Admin Profile Management Interface}}{74}{figure.245}%
+\contentsline {figure}{\numberline {4.22}{\ignorespaces Contact Profile Management Interface}}{75}{figure.247}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Use Case Diagram -- Receive notifications}}{77}{figure.257}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Use Case Diagram -- Consult audit logs}}{79}{figure.262}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Global System Class Diagram}}{80}{figure.268}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Activity Diagram -- Consult notifications}}{81}{figure.271}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces State Diagram -- Notification Life Cycle}}{82}{figure.274}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Sequence Diagram -- Consult audit logs}}{83}{figure.277}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Consult Notifications Interface}}{84}{figure.281}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Consult Audit Logs Interface}}{85}{figure.284}%

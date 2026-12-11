@@ -1,0 +1,103 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Dedication}{i}{chapter*.1}%
+\contentsline {chapter}{Acknowledgements}{ii}{chapter*.2}%
+\contentsline {chapter}{Table of Contents}{vi}{chapter*.3}%
+\contentsline {chapter}{List of Figures}{ix}{chapter*.4}%
+\contentsline {chapter}{List of Tables}{x}{chapter*.5}%
+\contentsline {chapter}{List of Abbreviations}{xi}{chapter*.6}%
+\contentsline {chapter}{General Introduction}{1}{chapter*.7}%
+\contentsline {chapter}{\numberline {1}General Context}{3}{chapter.8}%
+\contentsline {section}{\numberline {1.1}Introduction}{3}{section.9}%
+\contentsline {section}{\numberline {1.2}Host Organization: The INS}{3}{section.10}%
+\contentsline {subsection}{\numberline {1.2.1}History and Status}{3}{subsection.11}%
+\contentsline {subsection}{\numberline {1.2.2}Core Mandate and Responsibilities}{3}{subsection.12}%
+\contentsline {subsection}{\numberline {1.2.3}Organizational Structure}{4}{subsection.13}%
+\contentsline {section}{\numberline {1.3}Project Overview}{5}{section.16}%
+\contentsline {subsection}{\numberline {1.3.1}Analysis of the Existing System}{5}{subsection.17}%
+\contentsline {subsection}{\numberline {1.3.2}Problem Statement}{6}{subsection.21}%
+\contentsline {section}{\numberline {1.4}Proposed Solution}{7}{section.24}%
+\contentsline {section}{\numberline {1.5}System Context}{8}{section.25}%
+\contentsline {section}{\numberline {1.6}Conclusion}{8}{section.26}%
+\contentsline {chapter}{\numberline {2}Requirements Specification}{9}{chapter.27}%
+\contentsline {section}{\numberline {2.1}Introduction}{9}{section.28}%
+\contentsline {section}{\numberline {2.2}Identification of Functional Requirements}{9}{section.29}%
+\contentsline {section}{\numberline {2.3}Identification of Non-Functional Requirements}{10}{section.30}%
+\contentsline {section}{\numberline {2.4}Identification of Actors}{11}{section.31}%
+\contentsline {section}{\numberline {2.5}Global Use Case Diagram}{12}{section.36}%
+\contentsline {section}{\numberline {2.6}Product Backlog}{13}{section.39}%
+\contentsline {section}{\numberline {2.7}Work Environment}{14}{section.42}%
+\contentsline {subsection}{\numberline {2.7.1}Design Methodology}{14}{subsection.43}%
+\contentsline {subsection}{\numberline {2.7.2}Software Environment}{14}{subsection.44}%
+\contentsline {section}{\numberline {2.8}Conclusion}{18}{section.64}%
+\contentsline {chapter}{\numberline {3}Sprint 0 -- Authentication \& Administrative Core}{19}{chapter.65}%
+\contentsline {section}{\numberline {3.1}Introduction}{19}{section.66}%
+\contentsline {section}{\numberline {3.2}Sprint 0 Backlog Identification}{19}{section.67}%
+\contentsline {section}{\numberline {3.3}Sprint 0 Refinement}{20}{section.70}%
+\contentsline {subsection}{\numberline {3.3.1}Refinement of the Use Case ``Login''}{21}{subsection.71}%
+\contentsline {subsection}{\numberline {3.3.2}Refinement of the Use Case ``Manage admins''}{23}{subsection.76}%
+\contentsline {subsection}{\numberline {3.3.3}Refinement of the Use Case ``Manage contacts''}{25}{subsection.81}%
+\contentsline {subsection}{\numberline {3.3.4}Refinement of the Use Case ``Manage companies''}{27}{subsection.86}%
+\contentsline {subsection}{\numberline {3.3.5}Refinement of the Use Case ``Manage surveys''}{29}{subsection.91}%
+\contentsline {section}{\numberline {3.4}Sprint 0 Design}{31}{section.96}%
+\contentsline {subsection}{\numberline {3.4.1}Class Diagram -- Sprint 0 Core Domain}{31}{subsection.97}%
+\contentsline {subsection}{\numberline {3.4.2}Activity Diagram -- Use Case ``Login''}{32}{subsection.100}%
+\contentsline {subsection}{\numberline {3.4.3}Sequence Diagram -- Use Case ``Manage admins''}{33}{subsection.103}%
+\contentsline {subsection}{\numberline {3.4.4}Sequence Diagram -- Use Case ``Manage contacts''}{34}{subsection.106}%
+\contentsline {subsection}{\numberline {3.4.5}Sequence Diagram -- Use Case ``Manage companies''}{35}{subsection.109}%
+\contentsline {subsection}{\numberline {3.4.6}Activity Diagram -- Use Case ``Manage surveys''}{36}{subsection.112}%
+\contentsline {subsection}{\numberline {3.4.7}State Diagram -- Use Case ``Manage surveys''}{38}{subsection.115}%
+\contentsline {section}{\numberline {3.5}Sprint 0 Implementation}{39}{section.118}%
+\contentsline {subsection}{\numberline {3.5.1}Login Interface}{39}{subsection.119}%
+\contentsline {subsection}{\numberline {3.5.2}Manage admins Interface}{41}{subsection.126}%
+\contentsline {subsection}{\numberline {3.5.3}Manage contacts Interface}{43}{subsection.133}%
+\contentsline {subsection}{\numberline {3.5.4}Manage companies Interface}{44}{subsection.138}%
+\contentsline {subsection}{\numberline {3.5.5}Manage surveys Interface}{48}{subsection.149}%
+\contentsline {section}{\numberline {3.6}Sprint 0 Conclusion}{53}{section.168}%
+\contentsline {chapter}{\numberline {4}Sprint 1 -- Survey Portals \& Account Management}{54}{chapter.169}%
+\contentsline {section}{\numberline {4.1}Introduction}{54}{section.170}%
+\contentsline {section}{\numberline {4.2}Sprint 1 Backlog}{54}{section.171}%
+\contentsline {section}{\numberline {4.3}Sprint 1 Refinement}{55}{section.174}%
+\contentsline {subsection}{\numberline {4.3.1}Refinement of the Use Case ``Consult assigned surveys''}{55}{subsection.175}%
+\contentsline {subsection}{\numberline {4.3.2}Refinement of the Use Case ``Consult assigned results''}{57}{subsection.180}%
+\contentsline {subsection}{\numberline {4.3.3}Refinement of the Use Case ``Manage system settings''}{58}{subsection.185}%
+\contentsline {subsection}{\numberline {4.3.4}Refinement of the Use Case ``Manage locked accounts''}{59}{subsection.190}%
+\contentsline {subsection}{\numberline {4.3.5}Refinement of the Use Case ``Manage profile''}{60}{subsection.195}%
+\contentsline {section}{\numberline {4.4}Sprint 1 Design}{61}{section.200}%
+\contentsline {subsection}{\numberline {4.4.1}Class Diagram -- Sprint 1 Core Domain}{61}{subsection.201}%
+\contentsline {subsection}{\numberline {4.4.2}Sequence Diagram -- Use Case ``Consult assigned surveys''}{62}{subsection.204}%
+\contentsline {subsection}{\numberline {4.4.3}Sequence Diagram -- Use Case ``Consult assigned results''}{63}{subsection.207}%
+\contentsline {subsection}{\numberline {4.4.4}Sequence Diagram -- Use Case ``Manage system settings''}{64}{subsection.210}%
+\contentsline {subsection}{\numberline {4.4.5}Sequence Diagram -- Use Case ``Manage locked accounts''}{65}{subsection.213}%
+\contentsline {subsection}{\numberline {4.4.6}State Diagram -- Use Case ``Manage locked accounts''}{66}{subsection.216}%
+\contentsline {subsection}{\numberline {4.4.7}Sequence Diagram -- Use Case ``Manage profile''}{67}{subsection.219}%
+\contentsline {section}{\numberline {4.5}Sprint 1 Implementation}{68}{section.222}%
+\contentsline {subsection}{\numberline {4.5.1}Company Contact Portal \& Surveys}{68}{subsection.223}%
+\contentsline {subsection}{\numberline {4.5.2}Consult Assigned Results Interface}{70}{subsection.230}%
+\contentsline {subsection}{\numberline {4.5.3}Manage System Settings Interface}{71}{subsection.233}%
+\contentsline {subsection}{\numberline {4.5.4}Manage Locked Accounts \& Security Monitoring}{72}{subsection.236}%
+\contentsline {subsection}{\numberline {4.5.5}Manage Profile Interface}{74}{subsection.243}%
+\contentsline {section}{\numberline {4.6}Sprint 1 Conclusion}{75}{section.248}%
+\contentsline {chapter}{\numberline {5}Sprint 2 -- Notification Engine \& Systemic Auditing}{76}{chapter.249}%
+\contentsline {section}{\numberline {5.1}Introduction}{76}{section.250}%
+\contentsline {section}{\numberline {5.2}Sprint 2 Backlog}{76}{section.251}%
+\contentsline {section}{\numberline {5.3}Sprint 2 Refinement}{77}{section.254}%
+\contentsline {subsection}{\numberline {5.3.1}Refinement of the Use Case ``Receive notifications''}{77}{subsection.255}%
+\contentsline {subsection}{\numberline {5.3.2}Refinement of the Use Case ``Consult audit logs''}{79}{subsection.260}%
+\contentsline {section}{\numberline {5.4}Sprint 2 Design}{80}{section.265}%
+\contentsline {subsection}{\numberline {5.4.1}Global Class Diagram -- Complete System Domain}{80}{subsection.266}%
+\contentsline {subsection}{\numberline {5.4.2}Activity Diagram -- Use Case ``Consult notifications''}{81}{subsection.269}%
+\contentsline {subsection}{\numberline {5.4.3}State Diagram -- Notification Life Cycle}{82}{subsection.272}%
+\contentsline {subsection}{\numberline {5.4.4}Sequence Diagram -- Use Case ``Consult audit logs''}{83}{subsection.275}%
+\contentsline {section}{\numberline {5.5}Sprint 2 Implementation}{84}{section.278}%
+\contentsline {subsection}{\numberline {5.5.1}Consult and Receive Notifications Interface}{84}{subsection.279}%
+\contentsline {subsection}{\numberline {5.5.2}Consult Audit Logs Interface}{84}{subsection.282}%
+\contentsline {section}{\numberline {5.6}Testing and System Validation}{85}{section.285}%
+\contentsline {subsection}{\numberline {5.6.1}Test Strategy}{85}{subsection.286}%
+\contentsline {subsection}{\numberline {5.6.2}Test Cases and Results}{86}{subsection.289}%
+\contentsline {subsection}{\numberline {5.6.3}Performance and Stress Test Verification}{87}{subsection.292}%
+\contentsline {section}{\numberline {5.7}Sprint 2 Conclusion}{87}{section.293}%
+\contentsline {chapter}{General Conclusion}{88}{chapter*.294}%
+\contentsline {chapter}{Abstract}{89}{chapter*.295}%
+\contentsline {chapter}{Résumé}{90}{chapter*.296}%
+\contentsline {chapter}{Bibliography}{91}{chapter*.296}%
+\contentsline {chapter}{Netography}{92}{chapter*.297}%

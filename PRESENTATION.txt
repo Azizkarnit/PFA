@@ -1,0 +1,251 @@
+SECTION 1: GENERAL PRESENTATION
+(The Dynamic Opening)
+
+OBJECTIVE
+
+Just as you would master breath control and track separation when recording audio voice-overs, we will layer your vocal archetypes and body movements here so your delivery feels naturally dynamic, not flat.
+
+The opening follows the "Friend → Motivator → Educator → Coach" flow, combined with specific engagement techniques.
+
+==================================================
+PREPARATION: THE WALK-ON
+(Before You Speak)
+==================================================
+
+BODY LANGUAGE:
+- You are "ON" the second you become visible.
+- Walk to your predetermined center spot.
+- Plant your feet straight.
+- Keep your neck elongated and your shoulders back.
+
+ACTION:
+1. Look at the jury.
+2. Give a warm, genuine smile.
+3. Pause completely for 2–3 seconds before speaking.
+4. Do not adjust your clothes or shift your weight.
+
+==================================================
+1. THE HOOK & CONNECTION
+==================================================
+
+VOCAL ARCHETYPE: FRIEND
+- Conversational tone.
+- Increased vocal melody.
+- Relaxed delivery.
+
+BODY LANGUAGE:
+- Use open-palm gestures.
+- Apply the "Look, Hold, Move On" eye-contact technique with individual jury members.
+
+PROP IDEA:
+Hold up a thick, messy stack of paper forms, or drop them heavily onto the podium.
+
+SPEECH:
+
+"Good morning.
+
+Imagine managing a national survey that generates thousands of these paper forms. Every single one needs to be mailed, tracked down, physically collected, and then manually typed into a computer.
+
+It is a slow, exhausting process."
+
+==================================================
+2. THE PROBLEM & THE "WHY"
+==================================================
+
+VOCAL ARCHETYPE: MOTIVATOR
+- Increase vocal volume.
+- Use legato (connected words).
+- Adopt an inspiring tone.
+
+BODY LANGUAGE:
+- Move purposefully one step forward to amplify your point.
+- Stop walking before speaking again.
+- Use larger, expressive hand gestures.
+
+SPEECH:
+
+"For the National Institute of Statistics, data is the pulse of our economy and public decision-making.
+
+But relying on this physical mail distribution and manual data entry creates massive collection delays and introduces critical human transcription errors.
+
+We had to eliminate these bottlenecks."
+
+==================================================
+3. THE "WHAT": THE SOLUTION
+==================================================
+
+VOCAL ARCHETYPE: EDUCATOR
+- Decrease your speaking rate.
+- Introduce more pauses.
+- Use a matter-of-fact pitch at the end of your sentences.
+
+BODY LANGUAGE:
+- Step back to your original center spot.
+- Reduce unnecessary movement.
+- Turn slightly sideways to acknowledge your title slide while keeping your eyes on the audience.
+
+SPEECH:
+
+"My name is Aziz Karnit, and for my End-of-Year Project, I designed and developed the Online Survey Data Collection Web Platform.
+
+This solution replaces the manual paper workflow with a secure, centralized web portal that connects INS administrators directly with external enterprise respondents in real time."
+
+==================================================
+4. LEADING THE LISTENER: THE ROADMAP
+==================================================
+
+VOCAL ARCHETYPE: COACH
+- Use stronger vocal volume.
+- Apply staccato (separated, deliberate words).
+- Eliminate filler words completely.
+- Maintain a highly assertive tone.
+
+BODY LANGUAGE:
+- Stand perfectly still.
+- Use structured hand gestures, such as counting on your fingers.
+- Use gestures to divide the space and separate the concepts.
+
+SPEECH:
+
+"Today, I will walk you through this transformation.
+
+First, we will map out the system requirements and the technologies that power it.
+
+Then, we will dive under the hood to see exactly how we engineered secure passwordless access, asynchronous bulk imports, and a real-time notification engine to make this platform a reality."
+
+==================================================
+END OF SECTION 1
+==================================================
+
+
+
+
+
+
+SECTION 2: REQUIREMENT SPECIFICATION
+(The "What" and the "How")
+
+==================================================
+SLIDE 2: VISUAL CONCEPT
+==================================================
+
+SLIDE LAYOUT:
+
+LEFT SIDE:
+Display four simple icons representing the four main system actors:
+- System Administrator
+- Account Manager
+- Survey Manager
+- Company Contact
+
+RIGHT SIDE:
+Display the logos of the core technology stack:
+- Angular
+- FastAPI
+- MySQL
+- Redis
+- Celery
+- Brevo
+
+DESIGN RULE:
+Keep the slide clean and visual. Avoid full sentences. Use icons, logos, and short labels only.
+
+==================================================
+1. THE TRANSITION & THE PEOPLE
+(The "What")
+==================================================
+
+VOCAL ARCHETYPE: FRIEND
+- Conversational tone.
+- Increased vocal melody.
+- Relaxed delivery.
+
+BODY LANGUAGE:
+- Stand in your center spot.
+- Apply the "Speak to Many as You Speak to One" technique.
+- Look directly into the eyes of one jury member.
+- Maintain eye contact for one sentence, then move to another jury member.
+
+SPEECH:
+
+"To build a system that actually works, we first had to understand exactly who would be using it.
+
+We mapped the entire INS survey ecosystem down to four key actors."
+
+==================================================
+2. THE ACTORS & CAPABILITIES
+(The "What" Continued)
+==================================================
+
+VOCAL ARCHETYPE: EDUCATOR
+- Decrease your speaking rate.
+- Pause between each role.
+- Use a matter-of-fact pitch at the end of sentences.
+
+BODY LANGUAGE:
+- Turn slightly sideways to face the slide.
+- Extend an open palm toward the actor icons.
+- Keep your eyes on the audience, not the screen.
+
+SPEECH:
+
+"Internally, we have the System Administrator and the Account Manager securing the platform and managing registries.
+
+We also have the Survey Manager, who configures the survey passages and tracks real-time progress.
+
+Externally, we have the Company Contact, who needs a frictionless way to consult their assigned surveys and upload results."
+
+==================================================
+3. THE PIVOT
+(The "Why" Behind the Technology)
+==================================================
+
+VOCAL ARCHETYPE: MOTIVATOR
+- Increase vocal volume.
+- Use legato (connected words).
+- Adopt an inspiring tone.
+
+BODY LANGUAGE:
+- Move purposefully to a new spot on the stage.
+- Use this movement to divide the space and transition from "Requirements" to "Technology".
+- Stop completely.
+- Plant your feet straight before continuing.
+
+SPEECH:
+
+"Supporting these users required more than just a basic database.
+
+It required an architecture capable of handling heavy data loads, like bulk Excel imports and automated batch emails, without ever freezing the interface for the end user."
+
+==================================================
+4. THE TECHNOLOGY STACK
+(The "How")
+==================================================
+
+VOCAL ARCHETYPE: COACH
+- Use stronger vocal volume.
+- Apply staccato (separated, deliberate words).
+- Maintain a highly assertive tone.
+- Eliminate filler words completely.
+
+BODY LANGUAGE:
+- Maintain an assertive, grounded posture.
+- Use precise hand gestures for each technology.
+- Demonstrate absolute command over your technical choices.
+
+SPEECH:
+
+"Here is how we built it.
+
+The administrative and enterprise portals are powered by Angular.
+
+The backend logic is driven by a high-performance Python FastAPI REST API.
+
+For data persistence, we rely on MySQL.
+
+And to prevent API blocking during massive operations, we integrated Redis as a message broker and Celery for asynchronous background processing, alongside Brevo for transactional email delivery."
+
+==================================================
+END OF SECTION 2
+==================================================
+

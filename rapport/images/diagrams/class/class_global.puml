@@ -1,0 +1,252 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam linetype ortho
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+
+class Role {
+    - id : Integer
+    - code : String
+    - name : String
+    - description : Text
+    - created_at : DateTime
+}
+
+class User {
+    - id : Integer
+    - email : String
+    - first_name : String
+    - last_name : String
+    - password_hash : String
+    - phone_number : String
+    - email_verified : Boolean
+    - status : UserStatus
+    - first_login : Boolean
+    - preferred_language : Language
+    - password_only_until : DateTime
+    - two_factor_enabled : Boolean
+    - last_login_at : DateTime
+    - created_at : DateTime
+    + lock_account() : Void
+    + unlock_account() : Void
+    + verify_password(pwd) : Boolean
+    + generate_otp() : String
+}
+
+class SystemSetting {
+    - id : Integer
+    - setting_key : String
+    - setting_value : Text
+    - description : Text
+    - updated_at : DateTime
+}
+
+enum UserStatus {
+    ACTIVE
+    LOCKED
+    DISABLED
+}
+
+enum Language {
+    ar
+    fr
+    en
+}
+
+class Sector {
+    - id : Integer
+    - code : String
+    - name : String
+}
+
+class Activity {
+    - id : Integer
+    - code : String
+    - name : String
+}
+
+class Company {
+    - id : Integer
+    - identifier : String
+    - company_name : String
+    - tax_number : String
+    - address : Text
+    - governorate : String
+    - postal_code : String
+    - phone : String
+    - email : String
+    - status : CompanyStatus
+    - created_at : DateTime
+}
+
+class Contact {
+    - id : Integer
+    - position : String
+    - is_primary_contact : Boolean
+    - status : ContactStatus
+    - created_at : DateTime
+}
+
+class ImportSession {
+    - id : String (UUID)
+    - status : String
+    - total_rows : Integer
+    - valid_count : Integer
+    - error_count : Integer
+    - warning_count : Integer
+    - error_message : Text
+    - created_at : DateTime
+}
+
+class CompanyImportStaging {
+    - id : Integer
+    - row_number : Integer
+    - status : String
+    - errors : JSON
+    - warnings : JSON
+    - identifier : String
+    - company_name : String
+    - tax_number : String
+    - raw_sector : String
+    - raw_activity : String
+}
+
+class Survey {
+    - id : Integer
+    - code : String
+    - name : String
+    - description : Text
+    - periodicity : String
+    - status : SurveyStatus
+    - created_at : DateTime
+}
+
+class SurveyAssignment {
+    - id : Integer
+    - assigned_at : DateTime
+}
+
+class SurveyPassage {
+    - id : Integer
+    - year : Integer
+    - passage_number : Integer
+    - opening_date : DateTime
+    - closing_date : DateTime
+    - status : PassageStatus
+    - activated_at : DateTime
+    - closed_at : DateTime
+}
+
+enum PassageStatus {
+    DRAFT
+    READY
+    OPEN
+    CLOSED
+    ARCHIVED
+}
+
+class SurveyQuestionnaire {
+    - id : Integer
+    - questionnaire_url : Text
+    - questionnaire_pdf_path : Text
+    - version : String
+    - status : String
+    - created_at : DateTime
+}
+
+class Sample {
+    - id : Integer
+    - total_companies : Integer
+    - created_at : DateTime
+}
+
+class SampleCompany {
+    - id : Integer
+    - created_at : DateTime
+}
+
+class CollectionTracking {
+    - id : Integer
+    - status : TrackingStatus
+    - first_access_at : DateTime
+    - last_activity_at : DateTime
+    - submitted_at : DateTime
+}
+
+class QuestionnaireToken {
+    - id : Integer
+    - token : String (UUID)
+    - created_at : DateTime
+    + is_valid() : Boolean
+}
+
+class SurveyResultFile {
+    - id : Integer
+    - file_name : String
+    - file_path : Text
+    - file_type : FileType
+    - uploaded_at : DateTime
+}
+
+class AppNotification {
+    - id : Integer
+    - title : String
+    - message : Text
+    - type : String
+    - action_url : String
+    - is_read : Boolean
+    - created_at : DateTime
+    + mark_as_read() : Void
+}
+
+class AuditLog {
+    - id : Integer
+    - action : String
+    - entity_type : String
+    - entity_id : Integer
+    - old_values : JSON
+    - new_values : JSON
+    - ip_address : String
+    - created_at : DateTime
+    + export_to_excel() : File
+}
+
+' ── Relationships ─────────────────────────────────────────────────────────────
+Role "1" -- "*" User : assigns >
+User "1" -- "0..1" Contact : is >
+User "1" -- "*" Survey : creates >
+User "1" -- "*" SurveyAssignment : assigned to >
+User "1" -- "*" AppNotification : receives >
+User "1" -- "*" AuditLog : performs >
+User "1" -- "*" SurveyResultFile : uploads >
+User "1" -- "*" Sample : uploads >
+
+Sector "1" -- "*" Activity : contains >
+Sector "1" -- "*" Company : classifies >
+Activity "1" -- "*" Company : categorizes >
+Company "1" -- "*" Contact : has >
+Sector "1" -- "*" SurveyResultFile : scopes >
+
+ImportSession "1" *-- "*" CompanyImportStaging : stages >
+
+Survey "1" -- "*" SurveyAssignment : has >
+Survey "1" -- "*" SurveyPassage : contains >
+Survey "1" -- "*" SurveyResultFile : publishes >
+
+SurveyPassage "1" -- "*" SurveyQuestionnaire : uses >
+SurveyPassage "1" -- "*" Sample : targets >
+SurveyPassage "1" -- "*" CollectionTracking : tracks >
+SurveyPassage "1" -- "*" QuestionnaireToken : issues >
+
+Sample "1" *-- "*" SampleCompany : includes >
+Company "1" -- "*" SampleCompany : sampled in >
+Company "1" -- "*" CollectionTracking : monitored by >
+Company "1" -- "*" QuestionnaireToken : linked to >
+Contact "1" -- "*" QuestionnaireToken : receives >
+
+@enduml

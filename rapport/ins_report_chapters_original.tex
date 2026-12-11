@@ -1,0 +1,2003 @@
+\documentclass[12pt,a4paper]{report}
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=15pt}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,hypertexnames=false}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+% ---------- Typography & Paragraph Layout (ISTIC Standard) ----------
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+
+% ---------- Hyphenation Control (Prevent words cutting out mid-word) ----------
+\tolerance=9999
+\emergencystretch=3em
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% ---------- TOC Depth Setup (ISTIC Standard: Max 3 numbering levels) ----------
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% ---------- Header & Footer Setup (ISTIC Official Standard) ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{}
+\fancyhead[C]{}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[L]{}
+\fancyfoot[C]{}
+\fancyfoot[R]{\textbf{\thepage}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[R]{\textbf{\thepage}}%
+}
+
+\begin{document}
+
+% ==============================================================================
+% FIRST PAGE: COVER PAGE (OFFICIAL ISTIC TEMPLATE - ENGLISH)
+% ==============================================================================
+\begin{titlepage}
+\begin{center}
+
+    % Header with Logos and University info
+    \begin{minipage}[c]{0.22\textwidth}
+        \flushleft
+        \includegraphics[width=\linewidth,height=1.8cm,keepaspectratio]{images/logos/logo_istic.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.54\textwidth}
+        \centering
+        {\footnotesize \textbf{\textsc{Republic of Tunisia}}} \\
+        {\footnotesize \textbf{\textsc{Ministry of Higher Education\\ and Scientific Research}}} \\
+        \vspace{0.1cm}
+        {\footnotesize \textbf{\textsc{University of Carthage}}} \\
+        \vspace{0.1cm}
+        {\footnotesize \textbf{\textsc{Higher Institute of Information and\\ Communication Technologies}}}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.22\textwidth}
+        \flushright
+        \includegraphics[width=\linewidth,height=1.8cm,keepaspectratio]{images/logos/logo_carthage.png}
+    \end{minipage}
+
+    \vspace{0.6cm}
+
+    {\large \textsc{\textbf{End-of-Year Project Report}}} \\[0.25cm]
+    {\normalsize \textbf{Submitted in partial fulfillment of the requirements for the degree of}} \\[0.2cm]
+    {\large \textsc{\textbf{Bachelor of Science in Computer Science}}} \\[0.25cm]
+    {\normalsize \textbf{Major: Software Engineering and Information Systems}} \\[0.45cm]
+
+    {\normalsize \textit{By}} \\[0.15cm]
+    {\large \textsc{\textbf{Aziz KARNIT}}} \\[0.4cm]
+
+    \rule{\linewidth}{0.5mm} \\[0.3cm]
+    {\Large \bfseries \textcolor{blue}{Design and Development of an Online Survey Data Collection Web Platform}} \\[0.3cm]
+    \rule{\linewidth}{0.5mm} \\[0.5cm]
+
+    {\normalsize \textbf{Host Organization: National Institute of Statistics (INS)}} \\[0.35cm]
+    \includegraphics[height=3.6cm,keepaspectratio]{images/logos/logo_ins.jpg} \\[0.6cm]
+
+    \begin{flushleft}
+        {\normalsize \textbf{Professional Supervisors:}} \\[0.2cm]
+        \textbf{Mrs. Imen MANNAI} (INS) \\
+        \textbf{Mr. Hatem SEDGHIANI} (INS)
+    \end{flushleft}
+
+    \vfill
+
+    {\normalsize \textbf{Academic Year: 2025--2026}}
+
+\end{center}
+\end{titlepage}
+
+% ==============================================================================
+% SECOND PAGE: DEPOSIT AUTHORIZATION (OFFICIAL ISTIC TEMPLATE - ENGLISH)
+% ==============================================================================
+\begin{titlepage}
+\begin{center}
+
+    % Header with Logos and University info
+    \begin{minipage}[c]{0.22\textwidth}
+        \flushleft
+        \includegraphics[width=\linewidth,height=1.8cm,keepaspectratio]{images/logos/logo_istic.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.54\textwidth}
+        \centering
+        {\footnotesize \textbf{\textsc{Republic of Tunisia}}} \\
+        {\footnotesize \textbf{\textsc{Ministry of Higher Education\\ and Scientific Research}}} \\
+        \vspace{0.1cm}
+        {\footnotesize \textbf{\textsc{University of Carthage}}} \\
+        \vspace{0.1cm}
+        {\footnotesize \textbf{\textsc{Higher Institute of Information and\\ Communication Technologies}}}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.22\textwidth}
+        \flushright
+        \includegraphics[width=\linewidth,height=1.8cm,keepaspectratio]{images/logos/logo_carthage.png}
+    \end{minipage}
+
+    \vspace{0.6cm}
+
+    {\large \textsc{\textbf{End-of-Year Project Report}}} \\[0.25cm]
+    {\normalsize \textbf{Submitted in partial fulfillment of the requirements for the degree of}} \\[0.2cm]
+    {\large \textsc{\textbf{Bachelor of Science in Computer Science}}} \\[0.25cm]
+    {\normalsize \textbf{Major: Software Engineering and Information Systems}} \\[0.45cm]
+
+    {\normalsize \textit{By}} \\[0.15cm]
+    {\large \textsc{\textbf{Aziz KARNIT}}} \\[0.4cm]
+
+    \rule{\linewidth}{0.5mm} \\[0.3cm]
+    {\Large \bfseries \textcolor{blue}{Design and Development of an Online Survey Data Collection Web Platform}} \\[0.3cm]
+    \rule{\linewidth}{0.5mm} \\[0.6cm]
+
+    {\normalsize \textbf{Host Organization: National Institute of Statistics (INS)}} \\[0.3cm]
+    \includegraphics[height=2.4cm,keepaspectratio]{images/logos/logo_ins.jpg} \\[0.5cm]
+
+    \begin{flushleft}
+        {\large \textbf{\textsc{Deposit Authorization of the Project Report:}}} \\[0.4cm]
+        {\normalsize \textbf{Professional Supervisors:}} Mrs. Imen MANNAI, Mr. Hatem SEDGHIANI \\[0.4cm]
+        {\normalsize \textbf{Professional Supervisor's Signature and Company Stamp:}} \\[2.5cm]
+        {\normalsize \textbf{Date:}} \dotfill
+    \end{flushleft}
+
+    \vfill
+
+\end{center}
+\end{titlepage}
+
+% ---------- Front Matter (Roman Page Numbering) ----------
+\clearpage
+\pagenumbering{roman}
+
+% ---------- Dedication ----------
+\clearpage
+\chapter*{Dedication}
+\addcontentsline{toc}{chapter}{Dedication}
+\markboth{Dedication}{Dedication}
+
+\vspace{1cm}
+
+\textit{I dedicate this work:}
+
+\bigskip
+
+To my beloved \textbf{family}, whose love, sacrifices, and unconditional presence have been my greatest source of strength throughout this journey.
+
+\bigskip
+
+To my \textbf{father} --- thank you is far too small a phrase for everything you have done. You have supported me all the way, through every single step, every challenge, every late night, and every effort. Your encouragement and unconditional faith in me are the true foundation of this work. This achievement is yours as much as it is mine.
+
+\bigskip
+
+To my beloved \textbf{mother} --- you are always in my thoughts and prayers. May your soul rest in eternal peace. \textit{(Inna lillahi wa inna ilayhi raji'un.)}
+
+\bigskip
+
+To all my \textbf{colleagues and friends}, for their encouragement, companionship, and continuous support throughout this academic year.
+
+
+% ---------- Acknowledgements ----------
+\clearpage
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+\markboth{Acknowledgements}{Acknowledgements}
+
+I would like to express my sincere gratitude to all those who contributed to the successful completion of this project.
+
+I extend my sincere thanks to my professional supervisors at the National Institute of Statistics (INS), \textbf{Mrs. Imen Mannai} and \textbf{Mr. Hatem Sedghiani}, for their guidance, availability, and continuous support throughout this project. Mrs. Mannai provided invaluable practical advice that shaped the platform's design and implementation, while Mr. Sedghiani's clear explanations of the statistical survey processes were essential in helping me fully understand the subject domain.
+
+I am also grateful to the technical and administrative staff at the INS for welcoming me and providing access to the operational context and resources necessary for this work.
+
+
+
+\clearpage
+\tableofcontents
+\addcontentsline{toc}{chapter}{Table of Contents}
+\markboth{Table of Contents}{Table of Contents}
+
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\markboth{List of Figures}{List of Figures}
+
+\clearpage
+\begingroup
+\makeatletter
+\def\@makeschapterhead#1{%
+  \vspace*{-25pt}%
+  {\parindent \z@ \raggedright
+    \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 15pt
+  }}
+\makeatother
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\markboth{List of Tables}{List of Tables}
+\endgroup
+
+\clearpage
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\markboth{List of Abbreviations}{List of Abbreviations}
+
+\vspace{0.4cm}
+\begin{spacing}{1.25}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tabular}{p{2.0cm} p{5.0cm}}
+\textbf{2FA} & Two-Factor Authentication \\
+\textbf{ACID} & Atomicity, Consistency, Isolation, Durability \\
+\textbf{API} & Application Programming Interface \\
+\textbf{ASGI} & Asynchronous Server Gateway Interface \\
+\textbf{CI/CD} & Continuous Integration / Continuous Deployment \\
+\textbf{CPI} & Consumer Price Index \\
+\textbf{CRUD} & Create, Read, Update, Delete \\
+\textbf{CSS} & Cascading Style Sheets \\
+\textbf{HTTP} & Hypertext Transfer Protocol \\
+\textbf{HTTPS} & Hypertext Transfer Protocol Secure \\
+\textbf{i18n} & Internationalization \\
+\textbf{INS} & National Institute of Statistics (\textit{INS}) \\
+\textbf{IP} & Internet Protocol \\
+\textbf{JSON} & JavaScript Object Notation \\
+\textbf{JWT} & JSON Web Token \\
+\textbf{LTR} & Left-to-Right \\
+\textbf{ODK} & Open Data Kit \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{tabular}{p{2.0cm} p{5.0cm}}
+\textbf{OTP} & One-Time Password \\
+\textbf{PDF} & Portable Document Format \\
+\textbf{PFA} & End-of-Year Project (\textit{Projet de Fin d'Année}) \\
+\textbf{PII} & Personally Identifiable Information \\
+\textbf{PWA} & Progressive Web App \\
+\textbf{REST} & Representational State Transfer \\
+\textbf{RTL} & Right-to-Left \\
+\textbf{DBMS} & Database Management System (\textit{SGBD}) \\
+\textbf{SPA} & Single Page Application \\
+\textbf{SQL} & Structured Query Language \\
+\textbf{TTL} & Time-To-Live \\
+\textbf{UI} & User Interface \\
+\textbf{UML} & Unified Modeling Language \\
+\textbf{URL} & Uniform Resource Locator \\
+\textbf{UUID} & Universally Unique Identifier \\
+\textbf{UX} & User Experience \\
+\textbf{WSS} & WebSocket Secure \\
+\end{tabular}
+\end{minipage}
+\end{spacing}
+
+% ============================================================
+% MAIN BODY (Arabic Page Numbering starting from 1)
+% ============================================================
+\clearpage
+\pagenumbering{arabic}
+
+% ============================================================
+% GENERAL INTRODUCTION
+% ============================================================
+\chapter*{General Introduction}
+\addcontentsline{toc}{chapter}{General Introduction}
+\markboth{General Introduction}{General Introduction}
+
+Modernizing data collection represents a fundamental operational priority for national statistical institutes. Traditional survey workflows that rely on manual data entry and physical mail distribution introduce processing delays, increase overhead costs, and elevate the risk of data-entry errors. Transitioning to web-based platforms enables these organizations to automate data collection, strengthen security, and maintain centralized progress tracking in real time.
+
+Official statistics are essential for public decision-making, economic monitoring, and demographic analysis. Without reliable and timely data, public authorities cannot conduct strategic planning, monitor inflation, or measure unemployment rates accurately. The quality of national statistics depends directly on the reliability, security, and efficiency of the data collection tools that produce them.
+
+It is within this institutional framework that this project takes place, carried out at the National Institute of Statistics (INS) \cite{ins} in Tunisia. The objective was to design and develop a modern web platform for tracking and online survey data collection. The platform replaces manual paper workflows with a secure relational database, role-based administrative dashboards, asynchronous background processing for heavy operations, and an integration layer with an external questionnaire system.
+
+The scope of this project covers the survey consultation portal for enterprise staff, the internal administrative portal for INS staff, and the server-to-server integration with the external questionnaire system. It does not cover the design of the external questionnaire application itself, nor the downstream statistical analysis of collected data. The platform was developed by the author under the professional supervision of Mrs. Imen MANNAI and Mr. Hatem SEDGHIANI at the INS.
+
+This report is structured as follows:
+\begin{itemize}
+    \item \textbf{Chapter 1 --- General Context} presents the organizational background of the INS, analyzes the operational challenges of the existing survey workflows, introduces the proposed web platform, and specifies the overall system context.
+    \item \textbf{Chapter 2 --- Requirements Specification} defines the functional and non-functional requirements, identifies system actors, presents the product backlog, and details the development work environment.
+    \item \textbf{Chapter 3 --- Sprint 0: Authentication \& Administrative Core} covers the user authentication system, security architecture, and core administrative features for managing administrators, contacts, companies, and surveys.
+    \item \textbf{Chapter 4 --- Sprint 1: Survey Portals \& Account Management} details the external company contact portal, assigned survey results consultation, system settings management, and locked account security monitoring.
+    \item \textbf{Chapter 5 --- Sprint 2: Notification Engine \& Systemic Auditing} presents the real-time notification engine, systemic audit logging, complete domain class modeling, and end-to-end system validation and performance testing.
+\end{itemize}
+Finally, the \textbf{General Conclusion} synthesizes the achieved outcomes, outlines key architectural lessons learned, and presents perspectives for future enhancements.
+
+% ============================================================
+% CHAPTER 1 - GENERAL CONTEXT
+% ============================================================
+\chapter{General Context}
+
+\section{Introduction}
+This chapter presents the organizational and operational framework of the project. It describes the host organization (INS), its statutory role, and its internal organizational structure. It then evaluates the existing survey workflows, outlines the operational challenges that motivated this work, introduces the proposed web collection platform, and specifies the overall system context.
+
+\section{Host Organization: The INS}
+This section provides an overview of the National Institute of Statistics (INS), describing its institutional background, official mandate, and administrative organization.
+
+\subsection{History and Status}
+The National Institute of Statistics (in French: \textit{Institut National de la Statistique}, INS) was established in 1969 as a non-administrative public institution. It constitutes the central organ of the national statistical system in Tunisia. In accordance with its statutory framework, the INS is governed by a board of directors chaired by its Chief Executive Officer.
+
+\subsection{Core Mandate and Responsibilities}
+The INS is responsible for collecting, processing, analyzing, and publishing official national statistics. Its operations cover three main areas:
+\begin{itemize}
+    \item \textbf{Censuses and Surveys:} Conducting the General Population and Housing Census (\textit{Recensement Général de la Population et de l'Habitat}) every 10 years, alongside regular social and economic surveys.
+    \item \textbf{Economic Indicators:} Preparing national accounts, measuring the Consumer Price Index (CPI), and compiling foreign trade statistics.
+    \item \textbf{Coordination and Documentation:} Maintaining standard classification lists (economic nomenclature) and managing the permanent secretariat of the National Statistics Council.
+\end{itemize}
+
+\subsection{Organizational Structure}
+The organizational structure of the INS is divided into main missions, central administration, and regional representations:
+
+\subsubsection*{Main Missions}
+\begin{itemize}
+    \item Ensuring data gathering, processing, and analysis, as well as disseminating statistical information in coordination with other public statistics organizations.
+    \item Conducting censuses and demographic, social, and economic surveys.
+    \item Elaborating national accounts across various scopes (annual, quarterly).
+    \item Formulating economic indicators for the business cycle and ensuring the continuous follow-up and analysis of this cycle.
+    \item Organizing national statistical documentation by aggregating data produced across the national statistical system.
+    \item Ensuring technical coordination for public statistics activities.
+    \item Maintaining a permanent secretariat for the National Statistics Council.
+    \item Organizing international cooperation in the field of official statistics.
+\end{itemize}
+
+\subsubsection*{Administrative Organization}
+\textbf{At the central level:} The INS comprises seven central directorates: six technical directorates in charge of designing and monitoring the production and dissemination of statistical information, and a central administration encompassing shared services. In addition, two specialized entities operate under the direct oversight of the INS General Management:
+\begin{itemize}
+    \item The Permanent Secretariat of the National Statistics Council.
+    \item The Business Cycle Information Center.
+\end{itemize}
+
+The technical central directorates include:
+\begin{itemize}
+    \item Central Directorate of Demographic and Social Statistics.
+    \item Central Directorate of Business Statistics.
+    \item Central Directorate of National Accounts.
+    \item Central Directorate of Business Cycle and Economic Studies.
+    \item Central Directorate of Regional Statistics.
+    \item Central Directorate of Dissemination, IT, and Coordination.
+\end{itemize}
+
+\textbf{At the regional level:} The INS is represented by six regional directorates (Districts) covering the country's major geographical regions. The primary mission of these regional representations consists of executing data gathering, verification, and entry operations. Their responsibilities also encompass regional statistical activities and the development of local statistics within their respective jurisdictions.
+
+\section{Project Overview}
+This section examines the operational context of the survey tracking platform by analyzing current survey procedures and identifying the system deficiencies that motivate this project.
+
+\subsection{Analysis of the Existing System}
+The existing survey workflow at the INS follows a multi-step process:
+\begin{enumerate}
+    \item \textbf{Sample and Survey Progress Tracking:} Survey managers upload company sample lists to the regional application used for tracking the collection of economic surveys. This application enables central and regional managers to monitor the progress of questionnaire collection online in real time.
+    \item \textbf{Response Collection:} Paper questionnaires are delivered to and collected from companies through in-person field visits or postal mail.
+    \item \textbf{Data Entry:} INS staff manually enter received responses via internal web applications on the INS intranet.
+\end{enumerate}
+
+This workflow presents significant operational bottlenecks: the distribution-to-collection cycle spans several weeks due to physical transport and postal delays, and manual data entry frequently introduces human transcription errors.
+
+\subsection{Problem Statement}
+The existing survey workflow presents several critical operational limitations:
+\begin{itemize}
+    \item \textbf{Collection Delays:} Multiple physical visits and postal dispatches to collect completed paper questionnaires cause substantial delays in statistical data consolidation.
+    \item \textbf{Data Inconsistencies:} Manual data entry of paper questionnaires into intranet tools frequently introduces human transcription errors.
+    \item \textbf{Lack of Real-Time Tracking:} Supervisors lack centralized, real-time tracking of response rates across campaign passages.
+\end{itemize}
+
+Before deciding to develop a custom solution, existing open-source and market survey platforms were evaluated to determine if an off-the-shelf tool could satisfy the INS requirements. Table \ref{tab:platform_comparison} summarizes this comparative evaluation:
+
+\begin{table}[H]
+\centering
+\caption{Comparison with Existing Survey Platforms}
+\label{tab:platform_comparison}
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.3}
+\small
+\begin{tabular}{|p{3.2cm}|p{3cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Criterion} & \textbf{ODK \cite{odk}} & \textbf{KoboToolbox \cite{kobotoolbox}} & \textbf{LimeSurvey \cite{limesurvey}} & \textbf{INS Platform} \\ \hline
+Role-based admin management & No & No & Partial & Yes (3 roles) \\ \hline
+Passwordless token access & No & No & No & Yes (UUID) \\ \hline
+Async background processing & No & No & No & Yes (Celery) \\ \hline
+Bulk Excel import & No & Partial & No & Yes \\ \hline
+On-premise data control & Yes & Partial & Yes & Yes \\ \hline
+Statistical secrecy compliance & Not designed & Not designed & Not designed & Built-in \\ \hline
+\end{tabular}
+\end{table}
+
+Platforms such as ODK \cite{odk}, KoboToolbox \cite{kobotoolbox}, and LimeSurvey \cite{limesurvey} offer mature questionnaire distribution features. However, they are designed for generic survey workflows and do not support the INS-specific requirements: role-segmented internal management, passwordless token-based access for external company respondents, and tight integration with company and contact registries. Adopting a generic tool would have required maintaining a parallel system for company and passage management, duplicating data and increasing the compliance surface for statistical secrecy obligations under Tunisian law \cite{loi9932}. Consequently, neither the existing manual process nor existing third-party platforms fulfill the operational and statutory needs of the INS.
+
+\section{Proposed Solution}
+To overcome these limitations, the proposed solution is the \textbf{INS Online Statistical Survey Data Collection Platform}. The platform provides an integrated web environment comprising an enterprise portal for company contacts to view assignments and complete questionnaires online, alongside an administrative portal for INS staff with the following key components:
+\begin{itemize}
+    \item \textbf{Enterprise Survey Portal:} A web portal allowing company contacts to view active survey assignments, access reference documents, and securely submit responses online without physical visits or manual data entry.
+    \item \textbf{Administrative Portal (Angular \cite{angular}):} A central dashboard that allows INS managers to configure surveys, assign passages, upload company samples, and track response rates in real-time.
+    \item \textbf{Asynchronous Task Queue (FastAPI \cite{fastapi} + Celery \cite{celery} + Redis \cite{redis}):} Offloads heavy operations (such as bulk directory parsing and export generation) to background tasks to maintain server responsiveness.
+    \item \textbf{Transactional Email \& Notification Engine (Brevo \cite{brevo}):} Dispatches two-factor authentication (2FA) OTP codes, survey invitations, and automated reminders asynchronously via Brevo's cloud infrastructure.
+    \item \textbf{Passwordless Access (UUID Token System):} Generates a unique, stable UUID token \cite{rfc4122} for each (contact, passage) pair during invitation dispatch. External companies use this token link to access the questionnaire directly without logging in, enabling a secure save-and-resume workflow.
+\end{itemize}
+
+\section{System Context}
+The INS Statistical Survey Collection Platform operates as the central hub for administrative configuration and survey tracking. The system context involves four human roles (System Administrator, Account Manager, Survey Manager, and Company Contacts) and two external software interfaces: the external Questionnaire System and the Brevo Email System. 
+
+INS managers configure surveys and passages, uploading company lists. The platform generates secure UUID tokens and handles API updates. Celery background workers trigger the Brevo Email System to send survey invitations and OTP authentication codes. Contacts access assigned surveys and are redirected to the external Questionnaire System, which reports completion status back to the platform.
+
+\section{Conclusion}
+This chapter defined the project framework by presenting the INS, analyzing the limitations of the existing survey collection workflows, introducing the proposed web platform, and specifying the overall system context. The next chapter will define the functional and non-functional requirements of the system.
+
+% ============================================================
+% CHAPTER 2 - REQUIREMENTS SPECIFICATION
+% ============================================================
+\chapter{Requirements Specification}
+
+\section{Introduction}
+This chapter defines the functional and non-functional requirements of the INS Statistical Survey Collection Platform. We first identify the functional and non-functional specifications. We then identify the system actors, introduce a global use case diagram, and lay out the product backlog. Finally, we describe the development work environment, detailing both the design methodology and the software tools utilized.
+
+\section{Identification of Functional Requirements}
+A functional requirement specifies an action that the system must be able to perform from the user's perspective. Functional requirements describe the services provided by the platform and define interactions between system actors.
+
+Our system allows users to:
+\begin{itemize}
+    \item Login;
+    \item Manage admins;
+    \item Manage locked accounts;
+    \item Manage contacts;
+    \item Manage companies;
+    \item Manage surveys;
+    \item Manage profile;
+    \item Manage system settings;
+    \item Consult assigned surveys;
+    \item Consult assigned results;
+    \item Receive notifications;
+    \item Consult audit logs.
+\end{itemize}
+
+\section{Identification of Non-Functional Requirements}
+Non-functional requirements specify quality and operational attributes:
+\begin{itemize}
+    \item \textbf{Security:} Secure password storage (bcrypt) and cryptographically secure passwordless tokens (UUID).
+    \item \textbf{Performance:} Asynchronous background parsing and email notification dispatch (Celery \cite{celery}, Redis \cite{redis}, and Brevo \cite{brevo}) to prevent API blocking.
+    \item \textbf{Usability:} A responsive layout localized in Arabic, French, and English.
+    \item \textbf{Reliability:} Relational consistency (ACID database transactions) and robust error handling.
+    \item \textbf{Confidentiality and Legal Compliance:} All individual survey response data is subject to statistical secrecy under \textit{Loi n° 99-32 du 13 avril 1999, relative au système national de la statistique} (Art. 5) \cite{loi9932}; role-based access control and full audit logging implement this legal obligation at the application layer.
+    \item \textbf{Scalability:} The asynchronous Celery/Redis worker pool decouples heavy operations (bulk company import, audit-log export, batch email dispatches) from the synchronous API, allowing the system to absorb bursts of concurrent activity without blocking other users.
+    \item \textbf{Configurable Security Posture:} Authentication parameters are centrally configurable rather than hardcoded: OTP expiration (default 5 minutes), maximum sign-in attempts before lockout (default 3), account lockout duration (default 24 hours), and a temporary password-only bypass window after manual unlock (default 1 hour).
+\end{itemize}
+\newpage
+\section{Identification of Actors}
+An actor, in software development, is an entity (either a user or an external system) that interacts with the application to accomplish a specific task. Identifying the actors is crucial to understand the users and their interactions with the system, which helps define the functional and non-functional requirements. Our application includes four primary human actors who interact directly with the system, alongside secondary external systems such as the \textbf{Brevo Email System} (responsible for delivering automated transactional emails and authentication OTPs) and the external \textbf{Questionnaire System}:
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/out/diagrams/actors/actors/actors.png}}
+    \caption{Actors}
+    \label{fig:actors_diagram}
+\end{figure}
+
+The roles and descriptions of each actor are summarized in the table below:
+
+\begin{table}[H]
+\centering
+\caption{Actor Descriptions}
+\label{tab:actor_descriptions}
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\centering\arraybackslash}m{4.2cm}|m{11.0cm}|}
+\hline
+\textbf{Actor} & \textbf{Description} \\ \hline
+\textbf{System Administrator} & Privileged administrative user responsible for configuring global system parameters, managing administrative accounts, unlocking restricted profiles, configuring company registries, and reviewing systemic audit logs. \\ \hline
+\textbf{Account Manager} & Internal administrative user responsible for managing enterprise directory records and maintaining representative contact profiles. \\ \hline
+\textbf{Survey Manager} & Statistical officer responsible for configuring survey campaigns and passages, uploading company sample registries and questionnaire reference documents, and tracking response progress in real time. \\ \hline
+\textbf{Company Contact} & External enterprise representative authorized to securely access assigned survey questionnaires, consult past submission results, and receive platform notifications. \\ \hline
+\end{tabular}
+\end{table}
+\newpage
+\section{Global Use Case Diagram}
+The global use case diagram illustrates actor interactions across platform functional boundaries:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/out/diagrams/use case/global_use_case/diagram class general3.png}}
+    \caption{Global Use Case Diagram}
+    \label{fig:global_use_case}
+\end{figure}
+
+\newpage
+\section{Product Backlog}
+The Product Backlog lists user stories mapped to priorities:
+
+\begin{table}[H]
+\centering
+\caption{Product Backlog User Stories}
+\vspace{0.2cm}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|p{9.5cm}|c|c|}
+\hline
+\textbf{ID} & \textbf{User Story} & \textbf{Priority} & \textbf{Sprint} \\ \hline
+US01 & As a user, I want to Login to access my secure workspace. & 1 & 0 \\ \hline
+US02 & As a System Administrator, I want to Manage admins to set up administrative user accounts. & 1 & 0 \\ \hline
+US03 & As a System Administrator or Account Manager, I want to Manage contacts to assign representatives to surveyed companies. & 1 & 0 \\ \hline
+US04 & As a System Administrator or Survey Manager, I want to Manage companies to maintain business registry files. & 1 & 0 \\ \hline
+US05 & As a System Administrator or Survey Manager, I want to Manage surveys to configure survey passages and upload reference forms. & 1 & 0 \\ \hline
+US06 & As a Company Contact, I want to Consult assigned surveys to view my active questionnaires. & 2 & 1 \\ \hline
+US07  & As a Company Contact, I want to Consult assigned results to check my past survey responses. & 2 & 1 \\ \hline
+US08 & As a System Administrator, I want to Manage system settings to configure global parameters. & 2 & 1 \\ \hline
+US09  & As a System Administrator or Account Manager, I want to Manage locked accounts to restore or restrict system access. & 2 & 1 \\ \hline
+US10 & As a user, I want to Manage profile to modify my personal contact information. & 2 & 1 \\ \hline
+US11 & As a user, I want to Receive notifications when relevant platform updates or survey submissions occur. & 3 & 2 \\ \hline
+US12 & As a System Administrator, I want to Consult system audit logs to audit system activities. & 3 & 2 \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Work Environment}
+This section describes the engineering framework governing the project, presenting the adopted Agile development methodology and the technical software tools leveraged across the development lifecycle.
+
+\subsection{Design Methodology}
+The project was designed using the \textbf{Agile Scrum Methodology} \cite{scrum, sommerville}. This choice is motivated by the need for iterative feedback and incremental releases, enabling rapid integration tests between the backend API and the external systems. 
+Development was organized into Sprints of two weeks each:
+\begin{itemize}
+    \item \textbf{Sprint 0:} Backend database setup, authentication, and core administration for Login, Manage admins, Manage contacts, Manage companies, and Manage surveys.
+    \item \textbf{Sprint 1:} Frontend portal interface integration, and configuration of Consult assigned surveys, Consult assigned results, Manage system settings, Manage locked accounts, and Manage profile.
+    \item \textbf{Sprint 2:} System integration webhooks, Receive notifications engine, Consult system audit logs, and testing.
+\end{itemize}
+
+\subsection{Software Environment}
+Various software tools, frameworks, and packages were utilized during the design and development of the platform. These tools are grouped into the following categories:
+\newpage
+\subsubsection*{a. Development Tools}
+The table below lists the primary development tools used to build the application:
+\begin{table}[H]
+\centering
+\caption{Development Tools}
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\centering\arraybackslash}m{3.5cm}|>{\centering\arraybackslash}m{12.0cm}|}
+\hline
+\includegraphics[width=3.0cm]{images/logos/logo_vscode.png} & \textbf{Visual Studio Code}: Code editor used for writing Python backend services and TypeScript Angular components. \cite{vscode} \\ \hline
+\includegraphics[width=3.0cm]{images/logos/logo_angular.png} & \textbf{Angular}: Single-Page Application (SPA) framework used to develop the responsive administration portal and contact dashboards. \cite{angular} \\ \hline
+\includegraphics[width=3.0cm]{images/logos/logo_fastapi.png} & \textbf{FastAPI}: Modern, high-performance web framework for Python used to create the REST API endpoints. \cite{fastapi} \\ \hline
+\includegraphics[width=3.0cm]{images/logos/logo_python.png} & \textbf{Python}: Main programming language used to implement the backend business logic and database queries. \cite{python} \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{b. Database Tools}
+The database backend consists of the following data management tools:
+\begin{table}[H]
+\centering
+\caption{Database Tools}
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\centering\arraybackslash}m{3.5cm}|>{\centering\arraybackslash}m{12.0cm}|}
+\hline
+\includegraphics[width=3.0cm]{images/logos/logo_mysql.png} & \textbf{MySQL}: Relational database system utilized through the local XAMPP environment to store secure user records, company profiles, and survey assignments. \cite{mysql} \\ \hline
+\includegraphics[width=3.0cm]{images/logos/logo_sqlite.png} & \textbf{SQLite}: Lightweight database engine utilized in development for rapid testing and zero-configuration local database initialization. \cite{sqlite} \\ \hline
+\end{tabular}
+\end{table}
+
+\newpage
+\subsubsection*{c. Background Processing \& Libraries}
+The background task workers and helper libraries used to optimize platform workflows are listed below:
+\begin{table}[H]
+\centering
+\caption{Task Queues and Libraries}
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\centering\arraybackslash}m{3.5cm}|>{\centering\arraybackslash}m{12.0cm}|}
+\hline
+\includegraphics[width=3.0cm]{images/logos/logo_celery.png} & \textbf{Celery}: Distributed task queue used to run asynchronous background operations. \cite{celery} \\ \hline
+\includegraphics[width=3.0cm]{images/logos/logo_redis.png} & \textbf{Redis}: High-performance in-memory data store utilized as the message broker for Celery queues. \cite{redis} \\ \hline
+\includegraphics[width=3.0cm]{images/logos/logo_docker.png} & \textbf{Docker}: Containerization platform used to deploy Redis as an isolated, reproducible container during development. \cite{docker} \\ \hline
+\includegraphics[width=3.0cm]{images/logos/brevo_logo.jpg} & \textbf{Brevo}: Cloud transactional email delivery platform (formerly Sendinblue) used via REST API and SMTP to dispatch 2FA OTP codes, survey invitations, and platform notifications. \cite{brevo} \\ \hline
+\includegraphics[width=3.0cm]{images/logos/logo_python.png} & \textbf{SQLAlchemy}: Object-Relational Mapper (ORM) used to map Python models to SQL database tables securely. \cite{sqlalchemy} \\ \hline
+\includegraphics[width=3.0cm]{images/logos/logo_ngx_translate.png} & \textbf{NGX-Translate}: Internationalization (i18n) library for Angular used to enable dynamic multi-language UI translation (Arabic, French, English) via asynchronous JSON translation loaders. \cite{ngx_translate} \\ \hline
+\end{tabular}
+\end{table}
+
+To prevent synchronous blocking of the main web server and ensure full multi-language accessibility, the platform architecture incorporates dedicated asynchronous background processing and client-side internationalization layers:
+
+\begin{enumerate}
+    \item \textbf{Dual Role of Redis:}
+    Redis \cite{redis} operates in a dual capacity within the platform. First, it serves as the high-throughput \textbf{Message Broker} that holds queued tasks waiting for execution by background workers. Second, it acts as a volatile \textbf{Security \& Session In-Memory Cache}, storing short-lived security tokens such as 2FA OTP codes with dynamic Time-To-Live (TTL) expirations, login rate-limiting counters, and account lockout tracking flags.
+    
+    \item \textbf{Celery Task Worker Pipeline:}
+    Celery \cite{celery} is integrated alongside FastAPI to decouple I/O-heavy and computationally intensive operations from the synchronous HTTP request-response cycle. By delegating long-running tasks—such as parsing large company sample Excel files, dispatching batch email notifications, and generating audit log exports—to a multi-threaded worker pool, the primary API maintains near-zero latency and remains completely responsive to concurrent user requests.
+
+    \item \textbf{NGX-Translate Internationalization Engine:}
+    NGX-Translate \cite{ngx_translate} provides client-side multi-language support (Arabic, French, and English) in Angular. It dynamically loads localized JSON translation dictionaries without page reloads, and handles Right-to-Left (RTL) layout switching when Arabic is selected.
+
+    \item \textbf{Brevo Transactional Email System:}
+    Brevo \cite{brevo} (formerly Sendinblue) is integrated as the dedicated transactional email delivery provider. Triggered asynchronously via Celery worker tasks, it delivers two-factor authentication (2FA) verification codes, enterprise survey invitations containing direct access tokens, and administrative security alerts without imposing network delivery latency onto the FastAPI application threads.
+\end{enumerate}
+
+\subsubsection*{d. Testing and Validation Tools}
+The API testing and interface verification was performed using the following tool:
+\begin{table}[H]
+\centering
+\caption{Testing Tools}
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\centering\arraybackslash}m{3.5cm}|>{\centering\arraybackslash}m{12.0cm}|}
+\hline
+\includegraphics[width=3.0cm]{images/logos/logo_postman.png} & \textbf{Postman}: API client platform used to construct, document, and test backend REST endpoints and webhook payloads. \cite{postman} \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{e. Collaboration Tools}
+To organize version branches and documents during development, the following tools were used:
+\begin{table}[H]
+\centering
+\caption{Collaboration Tools}
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\centering\arraybackslash}m{3.5cm}|>{\centering\arraybackslash}m{12.0cm}|}
+\hline
+\includegraphics[width=3.0cm]{images/logos/logo_git.png} & \textbf{Git}: Distributed version control system used to track source code edits. \cite{git} \\ \hline
+\includegraphics[width=3.0cm]{images/logos/logo_github.png} & \textbf{GitHub}: Repository hosting service used to push code versions, manage pull requests, and review commits. \cite{github} \\ \hline
+\includegraphics[width=3.0cm]{images/logos/logo_overleaf.png} & \textbf{Overleaf}: Online LaTeX editor used for collaborative writing and document compilation of this report. \cite{overleaf} \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+This chapter defined the Requirements Specification of the INS Statistical Survey Collection Platform. We identified functional and non-functional requirements, mapped user roles, presented the product backlog, and outlined the Scrum methodology and software environment. The next chapter will present the first development sprint covering authentication and core administrative features.
+
+% ============================================================
+% CHAPTER 3 - SPRINT 0: AUTHENTICATION & ADMINISTRATIVE CORE
+% ============================================================
+\chapter{Sprint 0 -- Authentication \& Administrative Core}
+
+\section{Introduction}
+In this chapter, we present the first sprint of the project, which covers the foundational authentication and administrative core features. The study of this sprint encompasses backlog identification, use case refinement, system design, and user interface implementation.
+
+Sprint 0 focuses on establishing secure user authentication, role-based access control, and administrative management of users, contacts, company registries, and survey campaign configurations. These features provide the core operational foundation upon which subsequent survey management sprints are constructed.
+
+\section{Sprint 0 Backlog Identification}
+The sprint backlog contains all User Stories selected from the Product Backlog for Sprint 0. Each story follows the "INVEST" criteria (Independent, Negotiable, Valuable, Estimable, Small, Testable). Table \ref{tab:sprint0_backlog} outlines the user stories prioritized for Sprint 0:
+
+\begin{table}[H]
+\centering
+\caption{Sprint 0 Backlog -- Authentication \& Administrative Core}
+\label{tab:sprint0_backlog}
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|p{9.5cm}|c|}
+\hline
+\textbf{ID} & \textbf{User Story} & \textbf{Estimation} \\ \hline
+US01 & As a user, I want to Login to access my secure workspace. & High \\ \hline
+US02 & As a System Administrator, I want to Manage admins to set up administrative user accounts. & Medium \\ \hline
+US03 & As a System Administrator or Account Manager, I want to Manage contacts to assign representatives to surveyed companies. & Medium \\ \hline
+US04 & As a System Administrator or Survey Manager, I want to Manage companies to maintain business registry files. & High \\ \hline
+US05 & As a System Administrator or Survey Manager, I want to Manage surveys to configure survey passages and upload reference forms. & High \\ \hline
+\end{tabular}
+\end{table}
+
+A User Story in Sprint 0 is considered "completed" when:
+\begin{itemize}
+    \item Frontend UI components and backend REST API endpoints are developed and integrated.
+    \item Input validation, password hashing, and token handling are verified.
+    \item Core functionality and REST endpoints are manually verified via Postman collections and technical documentation is updated.
+\end{itemize}
+
+\section{Sprint 0 Refinement}
+In this section, we refine the functional details and textual specifications for the following five use cases:
+\begin{itemize}
+    \item Login;
+    \item Manage admins;
+    \item Manage contacts;
+    \item Manage companies;
+    \item Manage surveys.
+\end{itemize}
+\newpage
+\subsection{Refinement of the Use Case ``Login''}
+The diagram below illustrates the refinement of the ``Login'' use case and its interactions with system actors:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/out/diagrams/use case/login.png}}
+    \caption{Refinement of the use case ``Login''}
+    \label{fig:refinement_login}
+\end{figure}
+    Table \ref{tab:refinement_login} presents the textual description of the ``Login'' use case:
+
+\begin{table}[H]
+\centering
+\caption{Textual description -- Login}
+\label{tab:refinement_login}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|p{3.5cm}|p{12.0cm}|}
+\hline
+\textbf{Use Case} & Login \\ \hline
+\textbf{Actor} & System Administrator, Account Manager, Survey Manager, Company Contact \\ \hline
+\textbf{Pre-condition} & The user has registered credentials or an active account in the system database. \\ \hline
+\textbf{Post-condition} & The user is authenticated, passes OTP verification, completes initial password setup if first-time user, is redirected to their role dashboard, and the login event is recorded in the system audit logs. \\ \hline
+\textbf{Main Scenario} & 
+1. The user navigates to the login interface. \newline
+2. The system presents the authentication form (email and password). \newline
+3. The user submits their credentials. \newline
+4. The system validates credentials against database records (bcrypt password verification). \newline
+5. The system generates a One-Time Password (OTP) code, stores it in an in-memory Redis data store \cite{redis} with a dynamic expiration TTL configured via global system settings, and dispatches it to the user's registered email address. \newline
+6. The system presents the OTP verification interface. \newline
+7. The user enters the received OTP code and submits the form. \newline
+8. The system verifies the submitted OTP code against the Redis store \cite{redis}. \newline
+9. If it is the user's first time logging in, the system redirects them to the password reset page; otherwise, the system issues an authentication payload (JWT token) and redirects them to their role-specific dashboard. \newline
+10. The system creates an audit log entry recording the user authentication event (user ID, timestamp, IP address, and status). \\ \hline
+\textbf{Alternative Scenarios} & 
+$\bullet$ Invalid credentials: The system records a failed login attempt in the audit logs and displays an error message indicating invalid email or password. \newline
+$\bullet$ Invalid or expired OTP: The system displays an error message and prompts the user to request a new OTP code. \newline
+$\bullet$ First-time login password change incomplete: The system restricts workspace access until a new password is set. \newline
+$\bullet$ Locked account: The system notifies the user that their account is locked and directs them to an administrator. \\ \hline
+\textbf{Exception} & Database or mail server connection failure; the system displays a server error notification. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Refinement of the Use Case ``Manage admins''}
+The diagram below illustrates the refinement of the ``Manage admins'' use case and its interactions with system actors:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/out/diagrams/use case/manage_admins.png}}
+    \caption{Refinement of the use case ``Manage admins''}
+    \label{fig:refinement_manage_admins}
+\end{figure}
+\newpage
+Table \ref{tab:refinement_manage_admins} presents the textual description of the ``Manage admins'' use case:
+
+\begin{table}[H]
+\centering
+\caption{Textual description -- Manage admins}
+\label{tab:refinement_manage_admins}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{3.5cm}|p{12.0cm}|}
+\hline
+\textbf{Use Case} & Manage admins \\ \hline
+\textbf{Actor} & System Administrator \\ \hline
+\textbf{Pre-condition} & The System Administrator is authenticated with active super-admin privileges. \\ \hline
+\textbf{Post-condition} & Administrative accounts are created, updated, or archived in the database, initial credentials are sent to the new administrator via email, and the administrative action is recorded in the system audit logs. \\ \hline
+\textbf{Main Scenario} & 
+1. The administrator navigates to the admin management dashboard. \newline
+2. The system retrieves and displays the table of existing administrative accounts. \newline
+3. The administrator selects an action (create new admin, update role/email, or archive account). \newline
+4. The administrator fills in the required fields and submits the request. \newline
+5. The system validates the input data (format and email uniqueness). \newline
+6. The system executes the requested transaction in the database (creating, updating, or archiving the admin account). \newline
+7. Upon account creation, the system dispatches an automated email to the new administrator containing their temporary credentials. \newline
+8. The system creates an entry in the system audit logs recording the administrative management action (action type, target admin ID, performing admin ID, timestamp, and IP address). \newline
+9. The system displays a confirmation notification and updates the account list. \\ \hline
+\textbf{Alternative Scenarios} & 
+$\bullet$ Duplicate email: The system blocks submission and alerts the administrator. \newline
+$\bullet$ Invalid data format: The system highlights invalid fields in the form. \newline
+$\bullet$ Mail server error: The system creates the account, logs a notification warning in audit logs, and permits resending credentials. \\ \hline
+\textbf{Exception} & Database connection failure; the system displays a generic server error. \\ \hline
+\end{tabular}
+\end{table}
+\newpage
+\subsection{Refinement of the Use Case ``Manage contacts''}
+The diagram below illustrates the refinement of the ``Manage contacts'' use case and its interactions with system actors:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/out/diagrams/use case/account_manager.png}}
+    \caption{Refinement of the use case ``Manage contacts''}
+    \label{fig:refinement_manage_contacts}
+\end{figure}
+\newpage
+Table \ref{tab:refinement_manage_contacts} presents the textual description of the ``Manage contacts'' use case:
+
+\begin{table}[H]
+\centering
+\caption{Textual description -- Manage contacts}
+\label{tab:refinement_manage_contacts}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{3.5cm}|p{12.0cm}|}
+\hline
+\textbf{Use Case} & Manage contacts \\ \hline
+\textbf{Actor} & System Administrator, Account Manager \\ \hline
+\textbf{Pre-condition} & The user is logged in with System Administrator or Account Manager role privileges. \\ \hline
+\textbf{Post-condition} & Company contact records are created, linked to targeted companies, updated, or enabled/disabled in the database, initial access credentials are sent to the contact via email, and the action is recorded in the system audit logs. \\ \hline
+\textbf{Main Scenario} & 
+1. The manager accesses the contact directory interface. \newline
+2. The system displays company contacts filtered by search or company criteria. \newline
+3. The manager selects an action (add contact, assign to company, edit contact details, or disable/enable contact). \newline
+4. The manager submits the contact profile form. \newline
+5. The system validates contact phone, email, and company association. \newline
+6. The system updates database records (creating, updating, linking, or disabling/enabling the contact profile). \newline
+7. Upon contact creation or assignment, the system dispatches an automated email to the contact containing their initial login credentials. \newline
+8. The system creates an entry in the system audit logs recording the contact management action (action type, target contact ID, performing user ID, timestamp, and IP address). \newline
+9. The system confirms successful operation and updates the contact directory view. \\ \hline
+\textbf{Alternative Scenarios} & 
+$\bullet$ Unassigned company: The system prompts the manager to select a valid registered company. \newline
+$\bullet$ Form validation errors: The system prevents saving until all mandatory contact fields are valid. \newline
+$\bullet$ Mail server error: The system saves the contact profile, logs a notification warning in audit logs, and permits re-inviting the contact. \\ \hline
+\textbf{Exception} & Server connection drop; the system displays a network retry prompt. \\ \hline
+\end{tabular}
+\end{table}
+\newpage
+\subsection{Refinement of the Use Case ``Manage companies''}
+The diagram below illustrates the refinement of the ``Manage companies'' use case and its interactions with system actors:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/out/diagrams/use case/manage_companies.png}}
+    \caption{Refinement of the use case ``Manage companies''}
+    \label{fig:refinement_manage_companies}
+\end{figure}
+
+Table \ref{tab:refinement_manage_companies} presents the textual description of the ``Manage companies'' use case:
+
+\begin{table}[H]
+\centering
+\caption{Textual description -- Manage companies}
+\label{tab:refinement_manage_companies}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{3.5cm}|p{12.0cm}|}
+\hline
+\textbf{Use Case} & Manage companies \\ \hline
+\textbf{Actor} & System Administrator, Survey Manager \\ \hline
+\textbf{Pre-condition} & The user is authenticated on the platform with System Administrator or Survey Manager role privileges. \\ \hline
+\textbf{Post-condition} & Company records are created, updated, imported, or archived in the database, bulk Excel imports are parsed asynchronously via Celery background workers \cite{celery}, and the action is recorded in the system audit logs. \\ \hline
+\textbf{Main Scenario} & 
+1. The administrator opens the company registry management interface. \newline
+2. The system presents the company directory with search and filter capabilities. \newline
+3. The administrator selects an action (manually add a company, edit company details, archive a company, or batch import companies via Excel file). \newline
+4. \textbf{Manual Entry:} The administrator enters or updates company fields (tax ID / NIS code, legal name, sector, address); the system validates and commits database changes. \newline
+5. \textbf{Excel Batch Import:} The administrator selects and uploads an Excel file (.xlsx / .xls) containing company rows. \newline
+6. The system validates the file structure and offloads parsing to an asynchronous Celery worker \cite{celery} via Redis broker \cite{redis} to prevent API blocking. \newline
+7. The Celery worker parses the file in the background, validates each row, creates or updates company records, and records parsing status. \newline
+8. The system dispatches an in-app notification summarizing import results (inserted rows, updated rows, and error count). \newline
+9. The system creates an entry in the system audit logs recording the company management or batch import action (performing admin ID, timestamp, processed row count, and status). \newline
+10. The system displays a success message and refreshes the company directory. \\ \hline
+\textbf{Alternative Scenarios} & 
+$\bullet$ Duplicate tax ID / NIS code: The system rejects manual creation or flags the duplicate row during batch import. \newline
+$\bullet$ Invalid Excel file structure: The system blocks upload and alerts the administrator to check mandatory column headers. \newline
+$\bullet$ Partial batch import errors: Celery processes valid rows, logs bad rows, and attaches an error report to the summary notification. \\ \hline
+\textbf{Exception} & Database or background task queue connection failure; the system logs the failure in audit logs and displays an error message. \\ \hline
+\end{tabular}
+\end{table}
+
+\newpage
+\subsection{Refinement of the Use Case ``Manage surveys''}
+The diagram below illustrates the refinement of the ``Manage surveys'' use case and its interactions with system actors:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/out/diagrams/use case/manage surveys.png}}
+    \caption{Refinement of the use case ``Manage surveys''}
+    \label{fig:refinement_manage_surveys}
+\end{figure}
+\newpage
+Table \ref{tab:refinement_manage_surveys} presents the textual description of the ``Manage surveys'' use case:
+
+\begin{table}[H]
+\centering
+\caption{Textual description -- Manage surveys}
+\label{tab:refinement_manage_surveys}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{3.5cm}|p{12.0cm}|}
+\hline
+\textbf{Use Case} & Manage surveys \\ \hline
+\textbf{Actor} & System Administrator, Survey Manager \\ \hline
+\textbf{Pre-condition} & The user is authenticated on the platform with System Administrator or Survey Manager role privileges. \\ \hline
+\textbf{Post-condition} & Survey definitions, periodic passages, targeted company samples, and questionnaire reference forms are created, configured, or archived in the database, and recorded in system audit logs. \\ \hline
+\textbf{Main Scenario} & 
+1. The survey manager navigates to the survey management dashboard. \newline
+2. The system displays the directory of statistical survey campaigns. \newline
+3. The manager selects a survey campaign and configures its periodic passages (e.g., annual or quarterly survey editions). \newline
+4. For each passage, the manager sets passage parameters (passage title, start/end collection dates, statistical domain) and attaches questionnaire reference templates (PDF/Excel). \newline
+5. The manager defines and assigns the company sample (targeted list of registered enterprise representatives) for the specific survey passage. \newline
+6. The system validates passage dates, company sample selections, and template file formats. \newline
+7. The system commits the survey passage and its associated company sample to the database. \newline
+8. The system creates an entry in the system audit logs recording the survey passage and sample configuration action (performing user ID, survey ID, passage ID, assigned sample count, timestamp, IP address). \newline
+9. The system displays a confirmation notification and updates the survey passage directory. \\ \hline
+\textbf{Alternative Scenarios} & 
+$\bullet$ Invalid date range: The system alerts the manager if the passage end date precedes the start date. \newline
+$\bullet$ Empty company sample: The system warns the manager if no companies are assigned to the passage sample. \newline
+$\bullet$ Invalid form file format: The system blocks upload and specifies valid template extensions. \\ \hline
+\textbf{Exception} & Database transaction failure; the system rolls back changes and displays an error prompt. \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Sprint 0 Design}
+This section presents the structural and dynamic design models for the use cases implemented in Sprint 0.
+
+\subsection{Class Diagram -- Sprint 0 Core Domain}
+The class diagram models the entity structures, attributes, and relationships supporting authentication and administrative management:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/out/diagrams/class/sprint0/sprint0.eps}}
+    \caption{Sprint 0 Class Diagram}
+    \label{fig:sprint0_class_diagram}
+\end{figure}
+
+\newpage
+\subsection{Activity Diagram -- Use Case ``Login''}
+The activity diagram below illustrates the decision flows, validations, and branching logic during the login process, including OTP verification and first-time login redirection:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.4\textwidth,height=0.75\textheight,keepaspectratio]{images/out/diagrams/activite/act_login.png}}
+    \caption{Activity Diagram -- Login}
+    \label{fig:seq_login}
+\end{figure}
+
+\subsection{Sequence Diagram -- Use Case ``Manage admins''}
+The sequence diagram below details administrative account creation and management interactions:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{images/out/diagrams/seq/manage_admin/manage_admin.eps}}
+    %\framebox[0.85\linewidth][c]{\parbox{0.85\linewidth}{\centering\vspace{2.5cm}\textbf{Sequence Diagram -- Manage admins Placeholder}\\\textit{(Uncomment line above when image is ready)}\vspace{2.5cm}}}
+    \caption{Sequence Diagram -- Manage admins}
+    \label{fig:seq_manage_admins}
+\end{figure}
+
+\newpage
+\subsection{Sequence Diagram -- Use Case ``Manage contacts''}
+The sequence diagram below shows contact registration and company assignment interactions:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{images/out/diagrams/seq/manage_contacts/manage_contacts.eps}}
+    \caption{Sequence Diagram -- Manage contacts}
+    \label{fig:seq_manage_contacts}
+\end{figure}
+
+\newpage
+\subsection{Sequence Diagram -- Use Case ``Manage companies''}
+The sequence diagram below models company profile creation, editing, and directory lookup interactions:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{images/out/diagrams/seq/manage_companies/manage_companies.eps}}
+    \caption{Sequence Diagram -- Manage companies}
+    \label{fig:seq_manage_companies}
+\end{figure}
+\newpage
+\subsection{Activity Diagram -- Use Case ``Manage surveys''}
+The activity flow begins when the Survey Manager enters survey metadata (name, survey year, and targeted economic sector) and saves the survey record to the database. The manager then initiates passage configuration by specifying operational start and collection end dates. At this point, the workflow forks into two parallel operational tracks: uploading the questionnaire reference document (Excel or PDF template) and querying the national business directory to select and associate the eligible enterprise sample. The loop allows configuring additional passages as needed before the system finalizes the configuration and records the administrative action in the systemic audit trail.
+\vspace{0.5cm}
+The activity diagram below illustrates the operational workflow executed when managing statistical surveys and configuring their operational passages:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=0.8\textwidth]{images/out/diagrams/activite/manage_survey/manage_survey.eps}}
+    \caption{Activity Diagram -- Manage surveys}
+    \label{fig:act_manage_surveys}
+\end{figure}
+
+
+\newpage
+\subsection{State Diagram -- Use Case ``Manage surveys''}
+In UML, a State Machine Diagram specifies the dynamic lifecycle of a discrete domain entity in response to temporal events and administrative transitions. \textbf{The modeled object in this state diagram is the \texttt{SurveyPassage} entity} (an individual temporal data-collection campaign within a survey):
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.0\textwidth]{images/out/diagrams/state/manage_survey/survey_etat.png}}
+    \caption{State Diagram -- Manage surveys}
+    \label{fig:state_manage_surveys}
+\end{figure}
+
+Upon creation, the \texttt{SurveyPassage} object enters the \textbf{DRAFT} state. Once the survey administrator uploads the required questionnaire reference template and binds the targeted enterprise sample, the passage transitions to the \textbf{READY} state. When the system date reaches the configured start date, the passage automatically activates into the \textbf{ACTIVE} state, enabling company contacts to access and submit online responses. As soon as the collection deadline passes, the entity transitions to the \textbf{CLOSED} state, preventing further respondent submissions. Finally, administrative officers can archive completed or obsolete passages, transitioning the object to the terminal \textbf{ARCHIVED} state for historical records.
+
+
+
+\newpage
+\section{Sprint 0 Implementation}
+This section presents the user interface implementations developed during Sprint 0, demonstrating the core authentication and administrative flows.
+
+\subsection{Login Interface}
+The authentication module provides secure access to the platform, handling credential validation, two-factor authentication via OTP, and first-time password resets.
+
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=0.7\textwidth]{images/screenshots/sprint0/login.png}}
+    \caption{Login Interface}
+    \label{fig:ui_login}
+\end{figure}
+Figure \ref{fig:ui_login} displays the login portal where users provide their registered email address and password to initiate session authentication.
+
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/screenshots/sprint0/OTP.png}
+        \caption{OTP Verification Interface}
+        \label{fig:ui_otp}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/screenshots/sprint0/resetpassword.png}
+        \caption{Reset Password Interface}
+        \label{fig:ui_reset_password}
+    \end{minipage}
+\end{figure}
+Figure \ref{fig:ui_otp} shows the two-factor authentication screen requiring users to input the 6-digit verification code sent to their registered email address. 
+\vspace{0.3cm}
+
+Figure \ref{fig:ui_reset_password} illustrates the mandatory password reset screen for first-time logins, prompting users to replace their temporary credentials with a secure password.
+
+\newpage
+\subsection{Manage admins Interface}
+The administrator management interface allows the System Administrator to supervise platform operators, configure access rights, and maintain administrative account lifecycles across distinct system roles.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/admin_page.png}}
+    \caption{Admin Directory Interface}
+    \label{fig:ui_admin_page}
+\end{figure}
+Figure \ref{fig:ui_admin_page} shows the administrator directory interface, enabling system administrators to search, filter, and monitor all administrative accounts across roles.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/add_admin.png}}
+    \caption{Add Admin Form}
+    \label{fig:ui_add_admin}
+\end{figure}
+Figure \ref{fig:ui_add_admin} displays the modal form for creating a new administrator account by specifying their personal details, email, and assigned system role.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/edit_archive_admin.png}}
+    \caption{Edit and Disable Admin Actions}
+    \label{fig:ui_edit_admin}
+\end{figure}
+Figure \ref{fig:ui_edit_admin} illustrates the action menu for editing administrative user information or disabling their platform access privileges.
+
+\subsection{Manage contacts Interface}
+The contact directory interface enables administrators and account managers to maintain company representative profiles and link contacts to surveyed enterprises.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/contact_page.png}}
+    \caption{Contact Directory Interface}
+    \label{fig:ui_contact_page}
+\end{figure}
+Figure \ref{fig:ui_contact_page} shows the contact directory interface, presenting registered company representatives with search, filtering, and status controls.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/add_contact.png}}
+    \caption{Add Contact Form}
+    \label{fig:ui_add_contact}
+\end{figure}
+Figure \ref{fig:ui_add_contact} illustrates the contact registration modal, where administrators link a representative's personal details to their respective enterprise.
+
+\subsection{Manage companies Interface}
+The company registry interface provides centralized administration for company master data, supporting both manual entry and asynchronous bulk Excel imports.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/company_page.png}}
+    \caption{Company Directory Interface}
+    \label{fig:ui_company_page}
+\end{figure}
+Figure \ref{fig:ui_company_page} displays the centralized company registry table, allowing administrators to search, filter, and manage surveyed enterprise profiles.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/add_company.png}}
+    \caption{Add Company Form}
+    \label{fig:ui_add_company}
+\end{figure}
+Figure \ref{fig:ui_add_company} shows the creation form used to manually add a new enterprise with its tax identification number, legal name, and economic sector.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/batch_import_companies_first_page.png}}
+    \caption{Batch Import - Upload File}
+    \label{fig:ui_batch_upload}
+\end{figure}
+Figure \ref{fig:ui_batch_upload} illustrates the initial file upload step of the bulk import workflow, allowing users to upload structured Excel spreadsheets.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/batch_import_2nd_step.png}}
+    \caption{Batch Import – Data Validation, showing results of a controlled synthetic stress test with a deliberately injected majority of error rows to validate the pipeline's per-row error reporting under adversarial conditions.}
+    \label{fig:ui_batch_validate}
+\end{figure}
+Figure \ref{fig:ui_batch_validate} presents the staging validation interface, displaying row-level validation results and flagging format errors before ingestion.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/batch_import_final_step.png}}
+    \caption{Batch Import - Processing}
+    \label{fig:ui_batch_processing}
+\end{figure}
+Figure \ref{fig:ui_batch_processing} shows the asynchronous batch completion screen summarizing total imported records and encountered errors.
+
+\newpage
+\subsection{Manage surveys Interface}
+The survey management interface enables administrators and survey managers to comprehensively configure statistical campaigns, define passage periods, assign company samples, and monitor results.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/survey_page.png}}
+    \caption{Survey Directory Interface}
+    \label{fig:ui_survey_page}
+\end{figure}
+Figure \ref{fig:ui_survey_page} shows the survey catalog interface, listing all statistical surveys along with their frequency and administrative actions.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/survey_overview.png}}
+    \caption{Survey Overview Dashboard}
+    \label{fig:ui_survey_overview}
+\end{figure}
+Figure \ref{fig:ui_survey_overview} presents the survey overview dashboard, summarizing key campaign metrics, historical passages, and progress indicators.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/edit_survey.png}}
+    \caption{Edit Survey Configuration}
+    \label{fig:ui_edit_survey}
+\end{figure}
+Figure \ref{fig:ui_edit_survey} shows the configuration interface used to modify survey parameters, periodicity, and operational guidelines.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/add_passage.png}}
+    \caption{Add Survey Passage Form}
+    \label{fig:ui_add_passage}
+\end{figure}
+Figure \ref{fig:ui_add_passage} illustrates the creation dialog for scheduling a new survey passage, setting its temporal window and response deadline.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/survey_passage.png}}
+    \caption{Survey Passage Details}
+    \label{fig:ui_survey_passage}
+\end{figure}
+Figure \ref{fig:ui_survey_passage} displays the passage details screen, providing access to template management, sample assignment, and submission tracking.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/sample_page.png}}
+    \caption{Company Sample Assignment Interface}
+    \label{fig:ui_sample_page}
+\end{figure}
+Figure \ref{fig:ui_sample_page} illustrates the enterprise sample allocation table, where managers assign specific surveyed companies to the current passage.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/questionnaire_page.png}}
+    \caption{Questionnaire Template Management}
+    \label{fig:ui_questionnaire_page}
+\end{figure}
+Figure \ref{fig:ui_questionnaire_page} presents the questionnaire template interface for uploading official reference survey forms and data structures.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/monitoring_page.png}}
+    \caption{Survey Passage Monitoring Dashboard}
+    \label{fig:ui_monitoring}
+\end{figure}
+Figure \ref{fig:ui_monitoring} illustrates the real-time campaign monitoring dashboard, tracking response submission rates and enterprise participation.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint0/results_page.png}}
+    \caption{Survey Results Interface}
+    \label{fig:ui_results}
+\end{figure}
+Figure \ref{fig:ui_results} shows the survey results interface, allowing managers to consult collected respondent data and export statistical reports.
+
+
+\section{Sprint 0 Conclusion}
+In this chapter, we detailed the development of Sprint 0, which established the authentication system and core administrative management features of the platform. We presented the sprint backlog, refined each use case with detailed textual specifications, designed structural and sequence models, and demonstrated the implemented user interfaces. As noted in sprint retrospectives, fine-tuning the 2FA OTP expiration and Redis account lockout synchronization required additional validation iterations beyond initial estimates.
+
+All planned user stories for Sprint 0 (``Login'', ``Manage admins'', ``Manage contacts'', ``Manage companies'', and ``Manage surveys'') were successfully developed and integrated, establishing a solid foundation for the platform. In the next chapter, we will address Sprint 1, focusing on survey administration and contact survey submission portals.
+
+\newpage
+\chapter{Sprint 1 -- Survey Portals \& Account Management}
+
+\section{Introduction}
+This chapter covers the development of Sprint 1, which focuses on the core survey submission portal for company contacts and additional secondary administrative features. It details the sprint backlog, the refinement of each user story, dynamic flow models, and the implementation of the user interfaces.
+
+\section{Sprint 1 Backlog}
+The Sprint 1 backlog encompasses the functional requirements assigned to the first development cycle following the setup of the core administration portal.
+
+\begin{table}[H]
+\centering
+\caption{Sprint 1 Backlog}
+\label{tab:sprint1_backlog}
+\vspace{0.15cm}
+\small
+\renewcommand{\arraystretch}{1}
+\begin{tabular}{|c|p{10.5cm}|c|}
+\hline
+\textbf{ID} & \textbf{User Story} & \textbf{Priority} \\ \hline
+US06 & As a Company Contact, I want to Consult assigned surveys to view my active questionnaires. & High \\ \hline
+US07 & As a Company Contact, I want to Consult assigned results to check my past survey responses. & High \\ \hline
+US08 & As a System Administrator, I want to Manage system settings to configure global parameters. & Medium \\ \hline
+US09 & As a System Administrator or Account Manager, I want to Manage locked accounts to restore or restrict system access. & Medium \\ \hline
+US10 & As a user, I want to Manage profile to modify my personal contact information. & Low \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Sprint 1 Refinement}
+In this section, we refine the functional details and textual specifications for the use cases of Sprint 1.
+
+\subsection{Refinement of the Use Case ``Consult assigned surveys''}
+The diagram below illustrates the refinement of the ``Consult assigned surveys'' use case and its interactions with system actors:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/out/diagrams/use case/assign_survey.png}}
+    \caption{Use Case Diagram -- Consult assigned surveys}
+    \label{fig:uc_consult_surveys}
+\end{figure}
+
+\newpage
+Table \ref{tab:refinement_consult_surveys} presents the textual description of the ``Consult assigned surveys'' use case:
+
+\begin{table}[H]
+\centering
+\caption{Textual description -- Consult assigned surveys}
+\label{tab:refinement_consult_surveys}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{3.5cm}|p{12.0cm}|}
+\hline
+\textbf{Use Case} & Consult assigned surveys \\ \hline
+\textbf{Actor} & Company Contact \\ \hline
+\textbf{Pre-condition} & The Company Contact is authenticated and active on the platform. \\ \hline
+\textbf{Post-condition} & The contact can view active surveys, download the required reference templates, and upload their completed questionnaire. \\ \hline
+\textbf{Main Scenario} & 
+1. The contact receives an email notification upon being assigned to a survey passage. \newline
+2. The contact navigates to the ``My Surveys'' portal. \newline
+3. The system retrieves and lists all active survey passages assigned to the contact's company. \newline
+4. The contact selects a specific survey passage to view details. \newline
+5. The system displays passage deadlines and provides two options: ``Download Template'' and ``Fill Questionnaire''. \newline
+6. (Optional) The contact downloads the template to prepare answers offline. \newline
+7. The contact clicks ``Fill Questionnaire''. \newline
+8. The system generates an anonymous UUID based on the contact and passage to ensure data confidentiality. \newline
+9. The system redirects the contact to the external questionnaire system, passing the UUID. \newline
+10. The contact fills the questionnaire in the external system (with the ability to save progress and return later). \\ \hline
+\textbf{Alternative Scenarios} & 
+$\bullet$ No active surveys: The system displays a message indicating no pending surveys are assigned. \newline
+$\bullet$ External system unavailable: The platform displays a maintenance warning and asks the user to try again later. \\ \hline
+\textbf{Exception} & Server connection drop during file upload; the system displays a network retry prompt. \\ \hline
+\end{tabular}
+\end{table}
+
+\newpage
+\subsection{Refinement of the Use Case ``Consult assigned results''}
+The diagram below illustrates the refinement of the ``Consult assigned results'' use case and its interactions with system actors:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/out/diagrams/use case/consult results.png}}
+    \caption{Use Case Diagram -- Consult assigned results}
+    \label{fig:uc_consult_results}
+\end{figure}
+
+Table \ref{tab:refinement_consult_results} presents the textual description of the ``Consult assigned results'' use case:
+
+\begin{table}[H]
+\centering
+\caption{Textual description -- Consult assigned results}
+\label{tab:refinement_consult_results}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{3.5cm}|p{12.0cm}|}
+\hline
+\textbf{Use Case} & Consult assigned results \\ \hline
+\textbf{Actor} & Company Contact \\ \hline
+\textbf{Pre-condition} & The Company Contact is authenticated and has previously submitted surveys. \\ \hline
+\textbf{Post-condition} & The contact successfully views historical submission data and validation feedback. \\ \hline
+\textbf{Main Scenario} & 
+1. The contact accesses the ``Survey Results'' section. \newline
+2. The system retrieves past survey submissions associated with the contact's company. \newline
+3. The system displays a list of past survey results containing: Survey Name, File Name, Format, Published Date, and an Action column. \newline
+4. The contact clicks the ``Download'' action for a specific result. \newline
+5. The system initiates the download of the submitted file. \\ \hline
+\textbf{Alternative Scenarios} & 
+$\bullet$ No past submissions: The system displays a ``No historical data'' placeholder. \\ \hline
+\textbf{Exception} & Database timeout; the system prompts the user to refresh the page. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Refinement of the Use Case ``Manage system settings''}
+The diagram below illustrates the refinement of the ``Manage system settings'' use case and its interactions with system actors:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=0.8\textwidth]{images/out/diagrams/use case/system_settings.png}}
+    \caption{Use Case Diagram -- Manage system settings}
+    \label{fig:uc_manage_settings}
+\end{figure}
+
+Table \ref{tab:refinement_manage_settings} presents the textual description of the ``Manage system settings'' use case:
+
+\begin{table}[H]
+\centering
+\caption{Textual description -- Manage system settings}
+\label{tab:refinement_manage_settings}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{3.5cm}|p{12.0cm}|}
+\hline
+\textbf{Use Case} & Manage system settings \\ \hline
+\textbf{Actor} & System Administrator \\ \hline
+\textbf{Pre-condition} & The user is logged in as a System Administrator. \\ \hline
+\textbf{Post-condition} & Global system parameters (Security protocols, Default Language, Email Provider) are securely updated. \\ \hline
+\textbf{Main Scenario} & 
+1. The administrator navigates to the ``System Settings'' dashboard. \newline
+2. The system loads the current configuration parameters categorized by Security, Language, and Email. \newline
+3. The administrator modifies a specific parameter value (e.g., 2FA code expiration, max login attempts, lockout duration, or default language). \newline
+4. The administrator saves the new configuration. \newline
+5. The system validates the numerical inputs and format constraints. \newline
+6. The system updates the parameters in the database and refreshes the global application state. \newline
+7. The system logs the configuration change in the audit trail. \\ \hline
+\textbf{Alternative Scenarios} & 
+$\bullet$ Invalid input format: The system rejects the change (e.g., providing a negative number for lockout duration) and displays a validation error. \\ \hline
+\textbf{Exception} & Cache server unreachable; the system saves to DB but warns about delayed application. \\ \hline
+\end{tabular}
+\end{table}
+
+\newpage
+\subsection{Refinement of the Use Case ``Manage locked accounts''}
+The diagram below illustrates the refinement of the ``Manage locked accounts'' use case and its interactions with system actors:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=0.9\textwidth]{images/out/diagrams/use case/unlocked_accounts.png}}
+    \caption{Use Case Diagram -- Manage locked accounts}
+    \label{fig:uc_manage_locked}
+\end{figure}
+
+Table \ref{tab:refinement_manage_locked} presents the textual description of the ``Manage locked accounts'' use case:
+
+\begin{table}[H]
+\centering
+\caption{Textual description -- Manage locked accounts}
+\label{tab:refinement_manage_locked}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1}
+\begin{tabular}{|p{3.5cm}|p{12.0cm}|}
+\hline
+\textbf{Use Case} & Manage locked accounts \\ \hline
+\textbf{Actor} & System Administrator, Account Manager \\ \hline
+\textbf{Pre-condition} & The user has appropriate administrative privileges. \\ \hline
+\textbf{Post-condition} & A user's account is unlocked, allowing them to authenticate, and the action is logged. \\ \hline
+\textbf{Main Scenario} & 
+1. The manager navigates to the ``Locked Accounts'' security monitoring interface. \newline
+2. The system displays a list of accounts suspended due to multiple failed login attempts. \newline
+3. The manager clicks ``Unlock'' on a specific user's row. \newline
+4. The manager confirms the unlock action. \newline
+5. The system resets the failed attempt counter and sets the account status to active. \newline
+6. The system grants a temporary password-only login bypass window. \newline
+7. The system records the unlock action in the security audit logs. \\ \hline
+\textbf{Alternative Scenarios} & 
+$\bullet$ Admin decides to permanently disable: The manager selects ``Disable permanently'' instead of unlocking. \\ \hline
+\textbf{Exception} & Database timeout; the action fails and the manager is prompted to retry. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Refinement of the Use Case ``Manage profile''}
+The diagram below illustrates the refinement of the ``Manage profile'' use case and its interactions with system actors:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/out/diagrams/use case/manage profile.png}}
+    \caption{Use Case Diagram -- Manage profile}
+    \label{fig:uc_manage_profile}
+\end{figure}
+
+Table \ref{tab:refinement_manage_profile} presents the textual description of the ``Manage profile'' use case:
+
+\begin{table}[H]
+\centering
+\caption{Textual description -- Manage profile}
+\label{tab:refinement_manage_profile}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{3.5cm}|p{12.0cm}|}
+\hline
+\textbf{Use Case} & Manage profile \\ \hline
+\textbf{Actor} & Any authenticated user \\ \hline
+\textbf{Pre-condition} & The user is securely authenticated on the platform. \\ \hline
+\textbf{Post-condition} & The user's personal details or password are updated in the database. \\ \hline
+\textbf{Main Scenario} & 
+1. The user clicks on their avatar and accesses the ``My Profile'' interface. \newline
+2. The system loads the user's current personal data. \newline
+3. The user modifies their phone number, interface language, or requests a password change. \newline
+4. The user clicks ``Save Changes''. \newline
+5. The system validates the input (e.g., verifying old password if changing to a new one). \newline
+6. The system commits the changes to the database. \newline
+7. The system displays a success confirmation message. \\ \hline
+\textbf{Alternative Scenarios} & 
+$\bullet$ Incorrect old password: The system rejects the password change request. \\ \hline
+\textbf{Exception} & Session expiration during edit; user is redirected to login. \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Sprint 1 Design}
+This section presents the structural and dynamic design models for the use cases implemented in Sprint 1.
+
+\subsection{Class Diagram -- Sprint 1 Core Domain}
+The class diagram below models the entity structures, attributes, and relationships supporting the survey portal, responses, and user profile management:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{images/out/diagrams/class/sprint1/sprint1.eps}}
+    \caption{Sprint 1 Class Diagram}
+    \label{fig:sprint1_class_diagram}
+\end{figure}
+
+The \texttt{Contact} class connects to \texttt{User} via the \texttt{is} association, establishing the link between a company contact profile and their corresponding login account in the system. The Sprint 1 class diagram (Figure \ref{fig:sprint1_class_diagram}) incorporates this association to support direct contact authentication, profile management, and dedicated survey dashboard access.
+
+\newpage
+\subsection{Sequence Diagram -- Use Case ``Consult assigned surveys''}
+The diagram below illustrates the dynamic interactions for the ``Consult assigned surveys'' use case:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{images/out/diagrams/seq/consult_surveys/consult_surveys.eps}}
+    \caption{Sequence Diagram -- Consult assigned surveys}
+    \label{fig:seq_consult_surveys}
+\end{figure}
+
+\newpage
+\subsection{Sequence Diagram -- Use Case ``Consult assigned results''}
+The diagram below illustrates the dynamic interactions for the ``Consult assigned results'' use case:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{images/out/diagrams/seq/consult_results/consult_results.eps}}
+    \caption{Sequence Diagram -- Consult assigned results}
+    \label{fig:seq_consult_results}
+\end{figure}
+
+\newpage
+\subsection{Sequence Diagram -- Use Case ``Manage system settings''}
+The diagram below illustrates the dynamic interactions for the ``Manage system settings'' use case:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{images/out/diagrams/seq/system_settings/system_settings.eps}}
+    \caption{Sequence Diagram -- Manage system settings}
+    \label{fig:seq_manage_settings}
+\end{figure}
+
+\newpage
+\subsection{Sequence Diagram -- Use Case ``Manage locked accounts''}
+The diagram below illustrates the dynamic interactions for the ``Manage locked accounts'' use case:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{images/out/diagrams/seq/manage_locked_accounts/manage_locked_accounts.eps}}
+    \caption{Sequence Diagram -- Manage locked accounts}
+    \label{fig:seq_manage_locked}
+\end{figure}
+
+\newpage
+\subsection{State Diagram -- Use Case ``Manage locked accounts''}
+In UML behavioral modeling, a State Machine Diagram formalizes the sequential states and guarding conditions governing an object's operational status. \textbf{The modeled object in this state diagram is the \texttt{User} (User Account) entity}, illustrating its security and access state transitions:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/out/diagrams/state/state_locked.png}}
+    \caption{State Diagram -- Manage locked accounts}
+    \label{fig:state_manage_locked}
+\end{figure}
+
+When an administrative or enterprise account is provisioned, the \texttt{User} object enters the \textbf{ACTIVE} state. If a user accumulates three consecutive failed authentication attempts or invalid 2FA OTP codes, security enforcement logic transitions the entity into the \textbf{LOCKED} state to prevent unauthorized access. The account transitions back to \textbf{ACTIVE} either upon expiration of the automatic lockout duration (default 24 hours), or through manual unlocking by a System Administrator (which grants a temporary 1-hour password-only bypass window). Furthermore, administrators can manually transition an account between the \textbf{ACTIVE} and \textbf{DISABLED} states to restrict or restore organizational access privileges as required.
+
+\newpage
+\subsection{Sequence Diagram -- Use Case ``Manage profile''}
+The diagram below illustrates the dynamic interactions for the ``Manage profile'' use case:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{images/out/diagrams/seq/manage_profile/manage_profile.eps}}
+    \caption{Sequence Diagram -- Manage profile}
+    \label{fig:seq_manage_profile}
+\end{figure}
+
+\newpage
+\section{Sprint 1 Implementation}
+This section presents the user interface implementations developed during Sprint 1.
+
+\subsection{Company Contact Portal \& Surveys}
+The company contact portal provides an intuitive workspace for external enterprise respondents, enabling them to consult active survey campaigns, receive notifications, and complete statistical questionnaires.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/screenshots/sprint1/my_surveys_page.png}}
+    \caption{My Surveys Interface}
+    \label{fig:ui_my_surveys}
+\end{figure}
+Figure \ref{fig:ui_my_surveys} displays the ``My Surveys'' interface where company contacts can consult active survey assignments, download template reference documents, and navigate to the online questionnaire.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/screenshots/sprint1/overview_page_contact.png}}
+    \caption{Company Contact Overview Dashboard}
+    \label{fig:ui_overview_contact}
+\end{figure}
+Figure \ref{fig:ui_overview_contact} shows the company contact portal overview dashboard presenting survey progress summary cards and quick shortcuts.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/screenshots/sprint1/email_notification_survey.png}}
+    \caption{Survey Assignment Email Notification}
+    \label{fig:ui_email_notification}
+\end{figure}
+Figure \ref{fig:ui_email_notification} shows the automated email notification received by company contacts upon being assigned to a survey passage.
+
+\subsection{Consult Assigned Results Interface}
+This module allows authenticated enterprise contacts to consult published statistical reports, review historical campaign submissions, and download synthesized summary sheets.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/screenshots/sprint1/rapports_page.png}}
+    \caption{Consult Assigned Results \& Reports Interface}
+    \label{fig:ui_consult_results}
+\end{figure}
+Figure \ref{fig:ui_consult_results} presents the survey reports and results interface allowing contacts to view past survey submissions and download published reports.
+
+\newpage
+\subsection{Manage System Settings Interface}
+The system settings module centralizes administrative configuration parameters, governing platform-wide security policies, localization options, and external messaging integration.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/screenshots/sprint1/system_settings_page.png}}
+    \caption{System Settings Configuration Interface}
+    \label{fig:ui_manage_settings}
+\end{figure}
+Figure \ref{fig:ui_manage_settings} shows the administrative system settings page for configuring global security parameters (2FA expiration, lockout duration, max attempts), default language, and email service providers.
+
+\newpage
+\subsection{Manage Locked Accounts \& Security Monitoring}
+The security monitoring interface empowers administrators to detect suspicious authentication activity, supervise temporarily locked user accounts, and safely restore access privileges.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/screenshots/sprint1/locked_accounts_page.png}}
+    \caption{Locked Accounts Management Interface}
+    \label{fig:ui_manage_locked}
+\end{figure}
+Figure \ref{fig:ui_manage_locked} displays the security monitoring table listing user accounts suspended due to repeated failed authentication attempts, allowing administrators to restore access.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{%
+    \begin{minipage}[t]{0.54\textwidth}
+        \centering
+        \includegraphics[width=1\linewidth]{images/screenshots/sprint1/uncorrect_OTP.png}
+        \caption{Incorrect OTP Validation Error}
+        \label{fig:ui_uncorrect_otp}
+    \end{minipage}%
+    \hspace{0.01\textwidth}%
+    \begin{minipage}[t]{0.54\textwidth}
+        \centering
+        \includegraphics[width=1\linewidth]{images/screenshots/sprint1/locked_account_notification.png}
+        \caption{Account Lockout Security Warning}
+        \label{fig:ui_locked_notification}
+    \end{minipage}%
+    }
+\end{figure}
+Figure \ref{fig:ui_uncorrect_otp} shows the inline error feedback during two-factor authentication when an incorrect OTP is supplied.
+\vspace{0.3cm}
+
+Figure \ref{fig:ui_locked_notification} illustrates the security notification banner informing the user when their account is locked due to security policy enforcement.
+
+\newpage
+\subsection{Manage Profile Interface}
+The profile management module allows authenticated users across all platform roles to review their personal information, update contact credentials, and modify account passwords.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/screenshots/sprint1/profile_page_admins.png}}
+    \caption{Admin Profile Management Interface}
+    \label{fig:ui_profile_admin}
+\end{figure}
+Figure \ref{fig:ui_profile_admin} shows the user profile management interface for administrators, enabling personal information updates and password changes.
+
+\newpage
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1\textwidth]{images/screenshots/sprint1/profile_page_contacts.png}}
+    \caption{Contact Profile Management Interface}
+    \label{fig:ui_profile_contact}
+\end{figure}
+Figure \ref{fig:ui_profile_contact} illustrates the profile interface for company contacts. It enables representatives to view their linked enterprise details and update their personal contact information.
+
+\section{Sprint 1 Conclusion}
+This chapter detailed the development of Sprint 1, which successfully delivered the company portal capabilities allowing external contacts to consult surveys, download templates, and upload their submissions. Additionally, secondary administrative tools such as system settings configuration, locked account management, and the passwordless UUID token integration were completed. The next chapter details Sprint 2, which focuses on the notification engine, systemic auditing, and overall system testing.
+
+\newpage
+\chapter{Sprint 2 -- Notification Engine \& Systemic Auditing}
+
+\section{Introduction}
+This section details the development of Sprint 2, which focuses on the notification engine, comprehensive systemic auditing, and platform validation. It presents the sprint backlog, the detailed refinement of each user story, class diagram updates, dynamic behavior models, user interface implementations, and system testing.
+
+\section{Sprint 2 Backlog}
+The Sprint 2 backlog encompasses the functional requirements for user notification management and security audit logging.
+
+\begin{table}[H]
+\centering
+\caption{Sprint 2 Backlog}
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|p{11cm}|c|}
+\hline
+\textbf{ID} & \textbf{User Story} & \textbf{Priority} \\ \hline
+US11 & As a user, I want to Receive notifications to stay informed of system alerts, survey passage invitations, and platform activities via email and in-app alerts. & High \\ \hline
+US12 & As a System Administrator or Survey Manager, I want to Consult audit logs to monitor system security and track user actions. & High \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Sprint 2 Refinement}
+In this section, we refine the functional details and textual specifications for the use cases of Sprint 2.
+
+\subsection{Refinement of the Use Case ``Receive notifications''}
+The diagram below illustrates the refinement of the ``Receive notifications'' use case and its interactions with system actors, including the external Brevo Email System:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=0.85\textwidth]{images/out/diagrams/use_case/consult_notifications/consult_notifications.eps}}
+    \caption{Use Case Diagram -- Receive notifications}
+    \label{fig:uc_consult_notifications}
+\end{figure}
+
+\newpage
+Table \ref{tab:refinement_consult_notifications} presents the textual description of the ``Receive notifications'' use case:
+
+\begin{table}[H]
+\centering
+\caption{Textual description -- Receive notifications}
+\label{tab:refinement_consult_notifications}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{3.5cm}|p{12.0cm}|}
+\hline
+\textbf{Use Case} & Receive notifications \\ \hline
+\textbf{Actor} & Any authenticated user (Primary Actor), Brevo Email System (Secondary / External System Actor) \\ \hline
+\textbf{Pre-condition} & The user is registered or securely authenticated on the platform. \\ \hline
+\textbf{Post-condition} & The user receives transactional email notifications via Brevo and consults real-time in-app alerts. \\ \hline
+\textbf{Main Scenario} & 
+1. A platform lifecycle event occurs (e.g., account creation, 2FA OTP generation, survey campaign assignment, or survey response submission). \newline
+2. The backend service enqueues an asynchronous notification job into Redis via Celery. \newline
+3. A Celery background worker processes the job and invokes the external Brevo Email System API (\cite{brevo}) to dispatch a customized transactional email. \newline
+4. Simultaneously, the system persists an in-app notification in the MySQL database and broadcasts the event via the Redis Pub/Sub WebSocket channel. \newline
+5. The user receives the notification email in their personal inbox (containing relevant details, direct questionnaire tokens, or OTP security credentials). \newline
+6. The user views the real-time notification badge updated in the portal header and clicks on the notification bell icon to consult recent alerts. \newline
+7. The user opens the notification center and marks notifications as read. \\ \hline
+\textbf{Alternative Scenarios} & 
+$\bullet$ User offline: The in-app notification remains stored in the database with unread status until the user's next login session, while the Brevo transactional email is delivered immediately to their email client. \newline
+$\bullet$ Batch dispatch: Survey campaign invitations are dispatched in bulk to multiple enterprise contacts via parallel Celery worker tasks communicating with Brevo. \\ \hline
+\textbf{Exception} & 
+$\bullet$ Brevo API connection failure: The Celery worker captures the network error, triggers an automatic retry with exponential backoff, and logs a warning in the system audit logs. \newline
+$\bullet$ WebSocket connection drop: The frontend gracefully recovers and retrieves unread notifications via REST API upon reconnection. \\ \hline
+\end{tabular}
+\end{table}
+
+\newpage
+\subsection{Refinement of the Use Case ``Consult audit logs''}
+The diagram below illustrates the refinement of the ``Consult audit logs'' use case and its interactions with system actors:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/out/diagrams/use_case/audit_logs/audit_logs.eps}}
+    \caption{Use Case Diagram -- Consult audit logs}
+    \label{fig:uc_consult_audit}
+\end{figure}
+
+Table \ref{tab:refinement_consult_audit} presents the textual description of the ``Consult audit logs'' use case:
+
+\begin{table}[H]
+\centering
+\caption{Textual description -- Consult audit logs}
+\label{tab:refinement_consult_audit}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{3.5cm}|p{12.0cm}|}
+\hline
+\textbf{Use Case} & Consult audit logs \\ \hline
+\textbf{Actor} & System Administrator, Survey Manager \\ \hline
+\textbf{Pre-condition} & The user is logged in with administrative or managerial permissions. \\ \hline
+\textbf{Post-condition} & Audit records are queried, filtered, and optionally exported. \\ \hline
+\textbf{Main Scenario} & 
+1. The administrator navigates to the ``Audit Logs'' section. \newline
+2. The system loads the audit trail table displaying timestamp, actor, action type, target entity, and IP address. \newline
+3. The administrator applies filters (e.g., date range, user, action type). \newline
+4. The system updates the table view with matching audit events. \newline
+5. (Optional) The administrator clicks ``Export Audit Log''. \newline
+6. The system triggers a background task to generate an Excel/PDF export report. \\ \hline
+\textbf{Alternative Scenarios} & 
+$\bullet$ No matching logs: The system displays a ``No audit events found'' message. \\ \hline
+\textbf{Exception} & Query timeout; the system displays an error and prompts for narrower date filtering. \\ \hline
+\end{tabular}
+\end{table}
+
+\newpage
+\section{Sprint 2 Design}
+In this section, we present the structural and dynamic models for Sprint 2.
+
+\subsection{Global Class Diagram -- Complete System Domain}
+The class diagram below models the complete system architecture, presenting the global domain model across all sprints including core entities, survey lifecycle, notifications, and auditing:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/out/diagrams/class/sprint2/sprint2.eps}}
+    \caption{Global System Class Diagram}
+    \label{fig:sprint2_class_diagram}
+\end{figure}
+
+The Sprint 2 class diagram (Figure \ref{fig:sprint2_class_diagram}) completes the platform data architecture by adding systemic monitoring and notification entities. The \texttt{AppNotification} class stores persistent user alerts linked to \texttt{User} via a foreign key, recording notification title, message body, read status, type, and contextual action URL. Systemic security auditing is supported by \texttt{AuditLog}, which captures system events with actor user ID, action type (LOGIN, CREATE, UPDATE, DELETE, EXPORT), entity target, timestamp, and client IP address. Furthermore, \texttt{ImportSession} and \texttt{CompanyImportStaging} model the staging workflow for bulk company file ingestion.
+
+\subsection{Activity Diagram -- Use Case ``Consult notifications''}
+The activity diagram below illustrates the multi-tier workflow and decision logic across system layers for real-time notification delivery and user interactions:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=0.8\textheight]{images/out/diagrams/activite/notif/notif.eps}}
+    \caption{Activity Diagram -- Consult notifications}
+    \label{fig:act_consult_notifications}
+\end{figure}
+
+\newpage
+\subsection{State Diagram -- Notification Life Cycle}
+In UML state modeling, a State Machine Diagram captures the discrete lifecycle phases through which an information object passes during asynchronous delivery and user interaction. \textbf{The modeled object in this state diagram is the \texttt{AppNotification} entity}:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/out/diagrams/state/notif/notif.eps}}
+    \caption{State Diagram -- Notification Life Cycle}
+    \label{fig:state_notification}
+\end{figure}
+
+The \texttt{AppNotification} object is instantiated in the \textbf{CREATED} state whenever a system trigger event occurs (such as survey publication, submission confirmation, or security lockout alert). The object transitions to \textbf{PERSISTED} once it is inserted into the relational MySQL database with default flag \texttt{is\_read = false}. Subsequently, the notification payload is \textbf{PUBLISHED} to the Redis Pub/Sub channel and broadcast over WebSocket connections to active user sessions, reaching the \textbf{UNREAD\_DELIVERED} state (triggering the real-time header badge counter update). When the recipient clicks on the notification or selects ``Mark All as Read'', the entity transitions to the \textbf{READ} state (\texttt{is\_read = true}). Finally, obsolete notifications are automatically transitioned to the \textbf{ARCHIVED} state, retaining the fifty most recent entries in active storage.
+
+\newpage
+\subsection{Sequence Diagram -- Use Case ``Consult audit logs''}
+The sequence diagram below details the step-by-step interactions between the System Administrator, Frontend UI, API Controller, Celery Worker, and Database during audit log consultation and asynchronous Excel export:
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{images/out/diagrams/seq/audit_logs/audit_logs.eps}}
+    \caption{Sequence Diagram -- Consult audit logs}
+    \label{fig:seq_consult_audit}
+\end{figure}
+
+\newpage
+\section{Sprint 2 Implementation}
+This section presents the user interface implementations developed during Sprint 2.
+
+\subsection{Consult and Receive Notifications Interface}
+The notifications module delivers dual-channel alerts to users, combining real-time in-app dropdown notifications with transactional email dispatches for critical events.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=0.5\textwidth]{images/screenshots/sprint2/notif.png}}
+    \caption{Consult Notifications Interface}
+    \label{fig:ui_notifications}
+\end{figure}
+Figure \ref{fig:ui_notifications} displays the real-time notification dropdown interface. It enables users to consult unread alerts, mark notifications as read, and receive live updates on platform activities and survey campaigns. In addition, critical transactional notifications—such as two-factor authentication (2FA) OTP codes and survey campaign invitations—are dispatched externally via the Brevo Email System \cite{brevo}.
+
+\subsection{Consult Audit Logs Interface}
+The audit logging module provides system administrators with an immutable trail of platform activities, capturing operational events, user sessions, and sensitive administrative actions.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.1\textwidth]{images/screenshots/sprint2/audit_logs.png}}
+    \caption{Consult Audit Logs Interface}
+    \label{fig:ui_audit_logs}
+\end{figure}
+Figure \ref{fig:ui_audit_logs} shows the system audit logs interface, displaying a chronological record of administrative actions, user authentications, and export operations.
+
+\section{Testing and System Validation}
+System validation was conducted to ensure functional correctness, security enforcement, and performance stability across all platform components.
+
+\subsection{Test Strategy}
+The verification strategy comprised two complementary methodologies:
+\begin{enumerate}
+    \item \textbf{Manual REST API Verification:} Constructing and executing test suites using Postman \cite{postman} to validate response codes, payload structures, authentication guards, and error handling for all REST endpoints.
+    \item \textbf{Synthetic Stress Testing:} Developing an automated dataset generator producing high-volume Excel files ($\approx$100MB, 500,000+ rows) to stress test the asynchronous Celery parsing pipeline, memory limits, and staging table pagination under adversarial error conditions.
+\end{enumerate}
+
+\subsection{Test Cases and Results}
+Table \ref{tab:test_cases} details representative test cases executed across functional modules during system verification:
+
+\begin{table}[H]
+\centering
+\caption{System Test Cases and Execution Results}
+\label{tab:test_cases}
+\vspace{0.2cm}
+\small
+\renewcommand{\arraystretch}{1.15}
+\makebox[\textwidth][c]{%
+\begin{tabular}{|c|p{2.5cm}|p{5.5cm}|p{5.0cm}|c|}
+\hline
+\textbf{ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\ \hline
+TC-01 & Authentication & Login with valid credentials & HTTP 200 + Redis OTP sent & PASS \\ \hline
+TC-02 & Authentication & Submit invalid OTP code & HTTP 400 ``Invalid OTP'' & PASS \\ \hline
+TC-03 & Security & 3 consecutive failed logins & Account locked in Redis for 24h & PASS \\ \hline
+TC-04 & Security & Call protected endpoint without JWT & HTTP 401 Unauthorized & PASS \\ \hline
+TC-05 & Security & Use blacklisted token after logout & HTTP 401 ``Token blacklisted'' & PASS \\ \hline
+TC-06 & Admin Directory & Create admin with existing email & HTTP 400 ``Email already exists'' & PASS \\ \hline
+TC-07 & RBAC Guard & Account Manager accessing Admin API & HTTP 403 Forbidden & PASS \\ \hline
+TC-08 & Batch Import & Upload 100MB valid Excel sample & Async session created, rows staged & PASS \\ \hline
+TC-09 & Batch Import & Upload file with missing columns & Session marked failed with error details & PASS \\ \hline
+TC-10 & Batch Import & Duplicate tax ID in import file & Per-row validation error in staging & PASS \\ \hline
+TC-11 & Integration & Resolve valid UUID token & HTTP 200 + Question payload & PASS \\ \hline
+TC-12 & Integration & Resolve UUID for closed passage & HTTP 400 ``Passage closed'' & PASS \\ \hline
+TC-13 & Integration & Resolve invalid UUID token & HTTP 404 ``Token not found'' & PASS \\ \hline
+TC-14 & Notifications & Survey submission trigger & Real-time WebSocket delivery & PASS \\ \hline
+TC-15 & Audit Logs & Export 50,000 audit rows & Background task generates Excel file & PASS \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\newpage
+\subsection{Performance and Stress Test Verification}
+Stress testing focused on verifying backend resilience when parsing large company sample files. Synchronous upload processing in legacy systems caused main thread blocking and browser timeouts. 
+
+Under the new architecture, uploading a 100MB file (500,000 rows) returns an HTTP 202 response immediately with a task session ID. Celery worker threads parse the file in 2,000-row chunks using openpyxl read-only mode, keeping worker memory consumption below 50MB throughout execution. Staging rows are committed in bulk batches, and the Angular frontend polls progress with server-side pagination, maintaining fluid 60fps UI responsiveness.
+
+\section{Sprint 2 Conclusion}
+This chapter detailed the development of Sprint 2, which successfully established the real-time notification engine, systemic audit trail, and full system verification suite. All functional requirements across Sprints 0, 1, and 2 have been implemented, integrated, and validated.
+
+\clearpage
+\chapter*{General Conclusion}
+\addcontentsline{toc}{chapter}{General Conclusion}
+\markboth{General Conclusion}{General Conclusion}
+
+This graduation project, conducted with the National Institute of Statistics (INS), modernized and digitized enterprise statistical survey tracking and collection in Tunisia. By replacing paper forms, postal mail, and manual entry with a centralized web platform, the project achieved its core objectives. The system provides an end-to-end digital workflow, enabling INS administrators to schedule survey campaigns, track company participation in real time, and process collected data with improved speed, reliability, and transparency.
+
+Developed using the Agile Scrum methodology across three sprints, the platform delivered secure role-based access with two-factor authentication, enterprise directory management with bulk Excel imports, survey passage scheduling, and an intuitive response portal for company contacts. In addition, real-time notifications, detailed audit logging, and automated Excel exports were integrated to support administrative operations and ensure complete data traceability.
+
+From an engineering perspective, the system relies on a decoupled architecture combining Angular, FastAPI, MySQL, and background task queues powered by Redis and Celery. This design solved key performance bottlenecks during large file uploads by offloading heavy Excel ingestion and email deliveries to background workers, keeping the main API fast and responsive for active users.
+
+For future perspectives, several enhancements can be introduced. First, embedding a dynamic questionnaire builder directly into the platform will allow administrators to customize survey forms without external dependencies. Second, developing an offline-capable mobile or Progressive Web App (PWA) will support field agents during in-person visits in areas with weak connectivity. Finally, setting up automated CI/CD pipelines will streamline ongoing maintenance and production rollouts.
+
+On a personal and professional level, this project provided a valuable and rewarding experience. It strengthened my full-stack development skills, deepened my understanding of asynchronous web architectures, and offered practical insight into public-sector statistical workflows, data security standards, and enterprise software engineering.
+
+% ---------- Abstract & Résumé ----------
+\clearpage
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{Abstract}
+
+This report presents the design and development of a web platform for tracking and online survey data collection at the National Institute of Statistics (INS) in Tunisia. The existing survey workflow relied on physical mail distribution, paper questionnaire collection, and manual data entry, causing delays and limiting scalability. The proposed platform addresses these issues through a separated architecture: an Angular single-page application frontend, a FastAPI REST API backend, a MySQL relational database, and a Redis/Celery asynchronous worker infrastructure. Key features include secure authentication with two-factor OTP verification, role-based access control for three administrative profiles, asynchronous bulk company import via background task queues, passwordless UUID-based access for external company respondents, real-time WebSocket notifications via Redis Pub/Sub, and comprehensive audit logging with asynchronous Excel export. The project was developed using the Agile Scrum methodology across three development sprints.
+
+\bigskip
+\textbf{Keywords:} Web Platform, Survey Collection, FastAPI, Angular, Celery, Asynchronous Processing, UUID Token, WebSocket, Audit Logging.
+
+\clearpage
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+\markboth{Résumé}{Résumé}
+
+Ce rapport présente la conception et le développement d'une plateforme web pour le suivi et la collecte de données d'enquêtes statistiques en ligne à l'Institut National de la Statistique (INS) en Tunisie. Le système existant reposait sur la distribution par courrier physique et la saisie manuelle des données, entraînant des retards et limitant la capacité de traitement. La plateforme proposée résout ces problèmes grâce à une architecture découplée~: une application monopage Angular, une API REST FastAPI, une base de données relationnelle MySQL et une infrastructure de workers asynchrones Redis/Celery. Les fonctionnalités principales incluent une authentification sécurisée avec vérification OTP à deux facteurs, un contrôle d'accès basé sur les rôles pour trois profils administratifs, une importation en masse asynchrone via des files de tâches, un accès sans mot de passe par jeton UUID pour les contacts externes, des notifications en temps réel par WebSocket via Redis Pub/Sub, et une journalisation complète des audits avec export Excel asynchrone. Le projet a été développé selon la méthodologie Agile Scrum en trois sprints.
+
+\bigskip
+\textbf{Mots-clés~:} Plateforme Web, Collecte d'Enquêtes, FastAPI, Angular, Celery, Traitement Asynchrone, Jeton UUID, WebSocket, Journalisation d'Audit.
+
+\clearpage
+\newcounter{bibcount}
+\renewcommand{\bibname}{Bibliography}
+\addcontentsline{toc}{chapter}{Bibliography}
+\markboth{Bibliography}{Bibliography}
+\begin{thebibliography}{99}
+
+\bibitem{sommerville} I. Sommerville: \textit{Software Engineering}, 10th ed., Pearson, 2015.
+
+\bibitem{gamma} E. Gamma, R. Helm, R. Johnson, J. Vlissides: \textit{Design Patterns: Elements of Reusable Object-Oriented Software}, Addison-Wesley, 1994.
+
+\bibitem{fielding} R. T. Fielding: \textit{Architectural Styles and the Design of Network-based Software Architectures}, Doctoral dissertation, University of California, Irvine, 2000.
+
+\bibitem{scrum} K. Schwaber and J. Sutherland: \textit{The Scrum Guide: The Definitive Guide to Scrum: The Rules of the Game}, Scrum.org, 2020.
+
+\bibitem{rfc7519} M. Jones, J. Bradley, N. Sakimura: \textit{JSON Web Token (JWT)}, RFC 7519, Internet Engineering Task Force (IETF), 2015.
+
+\bibitem{rfc4122} P. Leach, M. Mealling, R. Salz: \textit{A Universally Unique IDentifier (UUID) URN Namespace}, RFC 4122, Internet Engineering Task Force (IETF), 2005.
+
+\bibitem{loi9932} Loi n° 99-32 du 13 avril 1999, relative au système national de la statistique, Journal Officiel de la République Tunisienne (JORT), 1999.
+
+\setcounter{bibcount}{\value{enumiv}}
+\end{thebibliography}
+
+\clearpage
+\begingroup
+\makeatletter
+\def\@makeschapterhead#1{%
+  \vspace*{-20pt}%
+  {\parindent \z@ \raggedright
+    \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 15pt
+  }}
+\makeatother
+\renewcommand{\bibname}{Netography}
+\addcontentsline{toc}{chapter}{Netography}
+\markboth{Netography}{Netography}
+\begin{spacing}{1.08}
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt plus 0.5pt}
+\setcounter{enumiv}{\value{bibcount}}
+
+\bibitem{ins} National Institute of Statistics (INS) Tunisia: \url{http://www.ins.tn/}, consulted on 20/07/2026.
+
+\bibitem{angular} Angular Framework: \url{https://angular.io/}, consulted on 21/07/2026.
+
+\bibitem{fastapi} FastAPI Framework: \url{https://fastapi.tiangolo.com/}, consulted on 21/07/2026.
+
+\bibitem{python} Python Language: \url{https://www.python.org/}, consulted on 22/07/2026.
+
+\bibitem{celery} Celery Task Queue: \url{https://docs.celeryq.dev/}, consulted on 22/07/2026.
+
+\bibitem{redis} Redis Data Store: \url{https://redis.io/}, consulted on 23/07/2026.
+
+\bibitem{docker} Docker Container Platform: \url{https://www.docker.com/}, consulted on 23/07/2026.
+
+\bibitem{vscode} Visual Studio Code IDE: \url{https://code.visualstudio.com/}, consulted on 24/07/2026.
+
+\bibitem{git} Git Version Control: \url{https://git-scm.com/}, consulted on 25/07/2026.
+
+\bibitem{github} GitHub Repository Hosting: \url{https://github.com/}, consulted on 25/07/2026.
+
+\bibitem{postman} Postman API Platform: \url{https://www.postman.com/}, consulted on 26/07/2026.
+
+\bibitem{overleaf} Overleaf Online LaTeX Editor: \url{https://www.overleaf.com/}, consulted on 27/07/2026.
+
+\bibitem{mysql} MySQL Database System: \url{https://www.mysql.com/}, consulted on 27/07/2026.
+
+\bibitem{sqlite} SQLite Database Engine: \url{https://www.sqlite.org/}, consulted on 28/07/2026.
+
+\bibitem{sqlalchemy} SQLAlchemy ORM: \url{https://www.sqlalchemy.org/}, consulted on 28/07/2026.
+
+\bibitem{ngx_translate} NGX-Translate Internationalization Library: \url{https://ngx-translate.org/}, consulted on 29/07/2026.
+
+\bibitem{brevo} Brevo Transactional Email Platform: \url{https://www.brevo.com/}, consulted on 02/08/2026.
+
+\bibitem{odk} Open Data Kit (ODK): \url{https://getodk.org/}, consulted on 30/07/2026.
+
+\bibitem{kobotoolbox} KoboToolbox Data Collection Tool: \url{https://www.kobotoolbox.org/}, consulted on 31/07/2026.
+
+\bibitem{limesurvey} LimeSurvey Online Survey Tool: \url{https://www.limesurvey.org/}, consulted on 01/08/2026.
+
+\end{thebibliography}
+\end{spacing}
+\endgroup
+
+\end{document}

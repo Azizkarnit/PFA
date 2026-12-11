@@ -4,27 +4,41 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {2.1}{\ignorespaces Actor Descriptions}}{11}{table.35}%
 \contentsline {table}{\numberline {2.2}{\ignorespaces Product Backlog User Stories}}{13}{table.41}%
-\contentsline {table}{\numberline {2.3}{\ignorespaces Development Tools}}{15}{table.47}%
-\contentsline {table}{\numberline {2.4}{\ignorespaces Database Tools}}{15}{table.50}%
-\contentsline {table}{\numberline {2.5}{\ignorespaces Task Queues and Libraries}}{16}{table.53}%
-\contentsline {table}{\numberline {2.6}{\ignorespaces Testing Tools}}{17}{table.60}%
-\contentsline {table}{\numberline {2.7}{\ignorespaces Collaboration Tools}}{18}{table.63}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Development Tools}}{15}{table.48}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Database Tools}}{15}{table.51}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces Task Queues and Libraries}}{16}{table.54}%
+\contentsline {table}{\numberline {2.6}{\ignorespaces Testing Tools}}{17}{table.61}%
+\contentsline {table}{\numberline {2.7}{\ignorespaces Collaboration Tools}}{18}{table.64}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Sprint 0 Backlog -- Authentication \& Administrative Core}}{20}{table.69}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Textual description -- Login}}{22}{table.75}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Textual description -- Manage admins}}{24}{table.80}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces Textual description -- Manage contacts}}{26}{table.85}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces Textual description -- Manage companies}}{28}{table.90}%
-\contentsline {table}{\numberline {3.6}{\ignorespaces Textual description -- Manage surveys}}{30}{table.95}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Sprint 0 Backlog -- Authentication \& Administrative Core}}{20}{table.70}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Textual description -- Login (Part 1: Overview)}}{21}{table.76}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Textual description -- Login (Part 2: Scenarios)}}{22}{table.78}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Textual description -- Manage companies (Part 1: Overview)}}{23}{table.84}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Textual description -- Manage companies (Part 2: Scenarios)}}{24}{table.86}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Textual description -- Manage surveys (Part 1: Overview)}}{25}{table.91}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Textual description -- Manage surveys (Part 2: Scenarios)}}{26}{table.93}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Sprint 1 Backlog}}{54}{table.173}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Textual description -- Consult assigned surveys}}{56}{table.179}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Textual description -- Consult assigned results}}{57}{table.184}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Textual description -- Manage system settings}}{58}{table.189}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Textual description -- Manage locked accounts}}{59}{table.194}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Textual description -- Manage profile}}{60}{table.199}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Sprint 1 Backlog}}{44}{table.156}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Textual description -- Consult assigned surveys (Part 1: Overview)}}{45}{table.162}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Textual description -- Consult assigned surveys (Part 2: Scenarios)}}{46}{table.164}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Sprint 2 Backlog}}{76}{table.253}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces Textual description -- Receive notifications}}{78}{table.259}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces Textual description -- Consult audit logs}}{79}{table.264}%
-\contentsline {table}{\numberline {5.4}{\ignorespaces System Test Cases and Execution Results}}{86}{table.291}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Sprint 2 Backlog}}{56}{table.206}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Textual description -- Receive notifications (Part 1: Overview)}}{57}{table.212}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Textual description -- Receive notifications (Part 2: Scenarios)}}{58}{table.214}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Textual description -- Consult audit logs (Part 1: Overview)}}{59}{table.219}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Textual description -- Consult audit logs (Part 2: Scenarios)}}{60}{table.221}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces System Test Cases and Execution Results}}{68}{table.251}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Textual description -- Manage admins (Part 1: Overview)}}{72}{table.261}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Textual description -- Manage admins (Part 2: Scenarios)}}{72}{table.263}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Textual description -- Manage contacts (Part 1: Overview)}}{73}{table.268}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Textual description -- Manage contacts (Part 2: Scenarios)}}{74}{table.270}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Textual description -- Consult assigned results (Part 1: Overview)}}{82}{table.297}%
+\contentsline {table}{\numberline {B.2}{\ignorespaces Textual description -- Consult assigned results (Part 2: Scenarios)}}{82}{table.299}%
+\contentsline {table}{\numberline {B.3}{\ignorespaces Textual description -- Manage system settings (Part 1: Overview)}}{83}{table.304}%
+\contentsline {table}{\numberline {B.4}{\ignorespaces Textual description -- Manage system settings (Part 2: Scenarios)}}{83}{table.306}%
+\contentsline {table}{\numberline {B.5}{\ignorespaces Textual description -- Manage locked accounts (Part 1: Overview)}}{84}{table.311}%
+\contentsline {table}{\numberline {B.6}{\ignorespaces Textual description -- Manage locked accounts (Part 2: Scenarios)}}{85}{table.313}%
+\contentsline {table}{\numberline {B.7}{\ignorespaces Textual description -- Manage profile (Part 1: Overview)}}{85}{table.318}%
+\contentsline {table}{\numberline {B.8}{\ignorespaces Textual description -- Manage profile (Part 2: Scenarios)}}{86}{table.320}%
